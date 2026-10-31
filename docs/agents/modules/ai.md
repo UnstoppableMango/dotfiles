@@ -39,6 +39,7 @@ OpenRouter is the one provider for every paid model outside Claude Code.
 Claude Code stays on the Claude subscription, since Remote Control refuses an `ANTHROPIC_BASE_URL` other than api.anthropic.com.
 
 `dotfiles.openrouter` turns on when `dotfiles.openrouter.apiKeySecret` names a `sops.secrets` entry, which only `home/` does.
+An identity without sops sets `dotfiles.openrouter.apiKeyCommand` instead (an `op read`, say), which only Crush can use, since every other integration reads the key from a file.
 `default.nix` holds the key and two model tiers (`models.default`, `models.fast`), and exposes read-only `baseUrl`, `apiKeyFile`, and `apiKeyPlaceholder`.
 Each tool gets one file declaring `dotfiles.openrouter.<tool>.enable` (on by default) plus a model option defaulting to a tier, active only when OpenRouter and the tool are both enabled.
 Adding a tool means adding a file and listing it in `default.nix`'s `imports`.
