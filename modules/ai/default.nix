@@ -52,6 +52,7 @@ in
     ./omnigent.nix
     ./opencode.nix
     ./playwright.nix
+    ./ponytail.nix
     ./pulumi.nix
     ./remote-control.nix
     ./rust.nix
