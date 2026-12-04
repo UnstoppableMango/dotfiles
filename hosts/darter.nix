@@ -38,7 +38,9 @@ in
 
     ai = {
       enable = true;
-      claudeDesktop.enable = true;
+      # From Anthropic's apt repo: the FHS sandbox hides the host's /usr,
+      # which breaks fontconfig and link opening on Pop!_OS.
+      claudeDesktop.enable = false;
       omnigent.enable = false;
     };
 
