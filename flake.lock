@@ -693,11 +693,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796346557,
-        "narHash": "sha256-7WDa+uNlYTkn5YGLTJIh47DanTf+DOF+tgBWjY0zJVE=",
+        "lastModified": 1796350440,
+        "narHash": "sha256-ozHBSU8CW/kEiGeQbMZjdQcaEe6sOQzCuD1faz1UqQs=",
         "owner": "unmango",
         "repo": "pkgs",
-        "rev": "32aafd8c633f72797b7a623e71f08c1d4ee3fd2a",
+        "rev": "d1edbaf46ce1c104772538925fab6fd398c1dc22",
         "type": "github"
       },
       "original": {
