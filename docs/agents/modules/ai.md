@@ -31,7 +31,7 @@ It carries over what the other agents get rather than declaring a third set: an 
 - MCP values are double-quoted, because the `${VAR}` references in `programs.mcp.servers` are left for the client to expand, and in a crushrc that client is a shell.
   `github.nix` sets `GITHUB_PERSONAL_ACCESS_TOKEN` at the top of the file.
 - Crush starts a browser sign-in only for a server marked `--oauth`, and a marked server will not connect until it has a token, so `dotfiles.ai.crush.oauthServers` names the ones that need it.
-- Crush reads `~/.claude/skills` by default; `mattpocock.nix` and `adhd.nix` add their plugin-only skills with `option skill-path`.
+- Crush reads `~/.claude/skills` by default; `mattpocock.nix`, `adhd.nix`, and `ponytail.nix` add their plugin-only skills with `option skill-path`.
 
 ## modules/openrouter/
 
