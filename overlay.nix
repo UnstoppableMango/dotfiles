@@ -4,6 +4,7 @@ let
 
   clan = import ./overlays/clan.nix { inherit (inputs) clan-core; };
   slip = import ./overlays/slip.nix { inherit (inputs) slip; };
+  gk-cli = import ./overlays/gk-cli.nix;
 in
 composeManyExtensions (
   with inputs;
@@ -17,6 +18,7 @@ composeManyExtensions (
     tdl.overlays.default
     clan.overlays.default
     slip.overlays.default
+    gk-cli.overlays.default
 
     # cargo-about pin conflict is resolved upstream (zed's own nix/build.nix
     # now vendors cargo-about via fetchFromGitHub), but a new mismatch surfaced:
