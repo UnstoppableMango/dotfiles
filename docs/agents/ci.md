@@ -17,7 +17,7 @@ CI builds no other x86_64-linux home configuration.
 
 ## Cachix
 
-CI pushes to the `unstoppablemango` Cachix cache.
+CI pushes to the `unstoppablemango` Cachix cache from `main` only, so pull request code never writes to it.
 `hosts/common.nix` adds it as a substituter for every configuration, so a local build after CI has run fetches rather than compiles.
 That matters most for `mangopkgs` packages: cache.nixos.org carries nothing outside nixpkgs, so without this cache each version bump of one is a from-source build on every machine.
 
