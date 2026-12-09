@@ -10,6 +10,10 @@
     username = "tz";
     homeDirectory = "/home/tz";
     stateVersion = "26.05";
+
+    # Claude Code signed into the personal subscription, beside the work login
+    # in `~/.claude`. Sign in once with `claude-personal /login`.
+    shellAliases.claude-personal = "CLAUDE_CONFIG_DIR=$HOME/.claude-personal claude";
   };
 
   dotfiles = {
