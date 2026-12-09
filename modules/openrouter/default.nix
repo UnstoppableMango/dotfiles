@@ -17,6 +17,10 @@ let
 in
 {
   imports = [
+    (lib.mkRenamedOptionModule
+      [ "dotfiles" "ai" "opencode" "openrouter" "enable" ]
+      [ "dotfiles" "openrouter" "opencode" "enable" ]
+    )
     ./crush.nix
     ./omnigent.nix
     ./opencode.nix

@@ -22,6 +22,12 @@
     };
   };
 
+  unmango.ai = {
+    enable = true;
+    cursor.editor.enable = true;
+    remoteControl.enable = true;
+  };
+
   dotfiles = {
     git.enable = true;
     git.gitkraken.enable = true;
@@ -48,10 +54,7 @@
     python.enable = true;
 
     ai = {
-      enable = true;
       claudeDesktop.enable = true;
-      cursor.editor.enable = true;
-      remoteControl.enable = true;
     };
 
     bizhawk.enable = true;

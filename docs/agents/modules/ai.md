@@ -4,17 +4,14 @@
 
 This config is moving to https://gitea.thecluster.io/unmango/ai, one slice at a time; the `unmango-ai` input imports its `homeModules.default` (`unmango.ai.*`) into `homeModules.dotfiles`.
 
-claude-code, github-copilot-cli, cursor-cli, and crush.
+The agent setup (Claude Code, Copilot CLI, Crush, Cursor, OpenCode, Remote Control, the checkout root) and `global-context.md` live there under `unmango.ai.*`; their old `dotfiles.ai.*` names are aliases.
 Each MCP integration and third-party service (aws, azure, cloudflare, figma, slack, gossamer, per-language servers) gets its own `.nix` toggle file.
 `comment-cleanup/`, `moer/`, `nix-skill/`, and `tdd-orchestrator/` are skill submodules (a SKILL.md, plus agents for some).
 
-- `global-context.md` is the user-level agent instructions, rendered to `~/.claude/CLAUDE.md` and `~/.copilot/copilot-instructions.md` and loaded by Crush as a global context path.
-  `.claude/skills/agent-context/` covers how to change it.
-- `checkout-root.nix` renders `checkout-root.md` to `~/src/AGENTS.md` with a `CLAUDE.md` include beside it, so conventions spanning the whole checkout root are stated once.
-  The document is `dotfiles.ai.checkoutRoot.context`; a consumer supplies their own or sets it to null.
 - `omnigent.nix` installs omnigent and runs its server and host daemon; its model provider comes from `openrouter/omnigent.nix`.
 - `github.nix` wraps `claude` and `copilot` to export `GITHUB_PERSONAL_ACCESS_TOKEN` from the decrypted token file at launch, since both the Claude `github` plugin and Copilot CLI expand that variable in the server's `Authorization` header.
   The remote-control unit runs the wrapped `claude` through `finalPackage`.
+  It also adds the Claude `github` plugin, unless `ghAuth` swaps it for a `gh auth token` headersHelper.
 - `mattpocock.nix` installs https://github.com/mattpocock/skills from `dotfiles.ai.mattpocock.src`.
   Copilot CLI's skill list is read from that checkout's `.claude-plugin/plugin.json`, the same list the Claude Code plugin loads.
 
@@ -24,16 +21,6 @@ Installs the CodeRabbit CLI from `mangopkgs` and turns its self-update off, sinc
 Authentication is a rendered `~/.coderabbit/auth.json` (`{"type":"api_key",...}`), because the CLI reads no `CODERABBIT_API_KEY`.
 Its api_key branch returns that file verbatim instead of consulting the OS credential store, so the file alone is a complete authenticated state.
 The key comes from `dotfiles.ai.coderabbit.apiKeySecret`, and it has to be an agentic key; the CLI rejects a user API key.
-
-### crush.nix
-
-Writes `~/.config/crush/crushrc`, the Bash config Crush prefers over its deprecated `crush.json`, from `dotfiles.ai.crush.crushrc` (`lines`), which other modules append to.
-It carries over what the other agents get rather than declaring a third set: an `lsp add` per `programs.claude-code.lspServers` entry, an `mcp add` per `programs.mcp.servers` entry, and `global-context.md`.
-
-- MCP values are double-quoted, because the `${VAR}` references in `programs.mcp.servers` are left for the client to expand, and in a crushrc that client is a shell.
-  `github.nix` sets `GITHUB_PERSONAL_ACCESS_TOKEN` at the top of the file.
-- Crush starts a browser sign-in only for a server marked `--oauth`, and a marked server will not connect until it has a token, so `dotfiles.ai.crush.oauthServers` names the ones that need it.
-- Crush reads `~/.claude/skills` by default; `mattpocock.nix`, `adhd.nix`, and `ponytail.nix` add their plugin-only skills with `option skill-path`.
 
 ## modules/openrouter/
 
