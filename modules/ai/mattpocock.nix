@@ -58,6 +58,6 @@ in
 
     programs.github-copilot-cli.skills = lib.genAttrs skillNames (name: "${plugin}/skills/${name}");
 
-    dotfiles.ai.crush.crushrc = "option skill-path ${plugin}/skills";
+    unmango.ai.crush.crushrc = "option skill-path ${plugin}/skills";
   };
 }
