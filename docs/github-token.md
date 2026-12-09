@@ -1,7 +1,7 @@
 # GitHub MCP token
 
 The GitHub MCP server (`https://api.githubcopilot.com/mcp/`) authenticates with a fine-grained personal access token stored in `home/secrets/github.yaml` under `github_pat`.
-`modules/github/` decrypts it with sops-nix, and `modules/ai/github.nix` exports it as `GITHUB_PERSONAL_ACCESS_TOKEN` into `claude` and `copilot` when they launch.
+`modules/github/` decrypts it with sops-nix, and unmango/ai (`unmango.ai.github.tokenFile`) exports it as `GITHUB_PERSONAL_ACCESS_TOKEN` into `claude` and `copilot` when they launch.
 
 ## Token settings
 

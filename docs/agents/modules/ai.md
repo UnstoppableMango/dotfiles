@@ -5,13 +5,10 @@
 This config is moving to https://gitea.thecluster.io/unmango/ai, one slice at a time; the `unmango-ai` input imports its `homeModules.default` (`unmango.ai.*`) into `homeModules.dotfiles`.
 
 The agent setup (Claude Code, Copilot CLI, Crush, Cursor, OpenCode, Remote Control, the checkout root) and `global-context.md` live there under `unmango.ai.*`; their old `dotfiles.ai.*` names are aliases.
-Each MCP integration and third-party service (aws, azure, cloudflare, figma, slack, gossamer, per-language servers) gets its own `.nix` toggle file.
-`comment-cleanup/`, `moer/`, `nix-skill/`, and `tdd-orchestrator/` are skill submodules (a SKILL.md, plus agents for some).
+So do the MCP integrations and language servers (aws, azure, cloudflare, figma, slack, gossamer, the `github` server and its token wrapper); `default.nix` hands them `dotfiles.github.token` and `dotfiles.gossamer.enable`.
+`comment-cleanup/`, `moer/`, and `tdd-orchestrator/` are skill submodules (a SKILL.md, plus agents for some).
 
 - `omnigent.nix` installs omnigent and runs its server and host daemon; its model provider comes from `openrouter/omnigent.nix`.
-- `github.nix` wraps `claude` and `copilot` to export `GITHUB_PERSONAL_ACCESS_TOKEN` from the decrypted token file at launch, since both the Claude `github` plugin and Copilot CLI expand that variable in the server's `Authorization` header.
-  The remote-control unit runs the wrapped `claude` through `finalPackage`.
-  It also adds the Claude `github` plugin, unless `ghAuth` swaps it for a `gh auth token` headersHelper.
 - `mattpocock.nix` installs https://github.com/mattpocock/skills from `dotfiles.ai.mattpocock.src`.
   Copilot CLI's skill list is read from that checkout's `.claude-plugin/plugin.json`, the same list the Claude Code plugin loads.
 
