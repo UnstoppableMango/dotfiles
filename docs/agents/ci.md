@@ -10,10 +10,8 @@ CI builds no other x86_64-linux home configuration.
 
 - `nix`, the hosted jobs and the Hercules wait from `unmango/ci`'s `nix-ci.yml`.
 - `required`, the gate for `main`'s ruleset: it needs `nix` and `darwin`.
-- `check`, on the self-hosted `thecluster` runner: `nix flake check --all-systems`, then builds of `erik@darter` and `generic@x86_64-linux`.
-  It stays until `required` replaces it in the ruleset.
 - `darwin`, on `macos-latest` (Apple Silicon): a real build of `generic@aarch64-darwin`.
-- `image`, outside the gate: builds `packages.container` on every run and pushes `ghcr.io/unstoppablemango/dotfiles` as `:latest` and `:<short-sha>` from `main` only.
+- `image`, on pushes to `main` once `required` passes: pushes `packages.container` to `ghcr.io/unstoppablemango/dotfiles` as `:latest` and `:<short-sha>`.
 
 ## Cachix
 
