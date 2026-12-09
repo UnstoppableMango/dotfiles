@@ -54,6 +54,7 @@ in
     ./playwright.nix
     ./ponytail.nix
     ./pulumi.nix
+    ./radeon-neon.nix
     ./remote-control.nix
     ./rust.nix
     ./slack.nix
