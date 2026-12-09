@@ -1,42 +1,24 @@
+{ lib, config, ... }:
 {
   imports = [
     ./adhd.nix
-    ./aws.nix
-    ./azure.nix
-    ./brave-search.nix
     ./caveman.nix
-    ./chrome-devtools.nix
     ./claude-desktop.nix
-    ./cloudflare.nix
     ./coderabbit.nix
     ./comment-cleanup.nix
-    ./containers.nix
-    ./context7.nix
-    ./csharp.nix
-    ./deepwiki.nix
-    ./figma.nix
-    ./fsharp.nix
     ./gh-stack.nix
-    ./github.nix
-    ./git-mcp.nix
-    ./gitlab.nix
-    ./go.nix
-    ./gossamer.nix
-    ./haskell.nix
-    ./kubernetes.nix
     ./mattpocock.nix
     ./moer.nix
-    ./nix.nix
-    ./notion.nix
-    ./ocaml.nix
     ./omnigent.nix
-    ./playwright.nix
     ./ponytail.nix
-    ./pulumi.nix
-    ./rust.nix
-    ./slack.nix
     ./tdd-orchestrator.nix
-    ./terraform.nix
-    ./typescript.nix
   ];
+
+  # unmango/ai reads no dotfiles.* option, so these hand it what it used to.
+  config.unmango.ai = {
+    github.tokenFile = lib.mkIf (
+      config.dotfiles.github.token.secret != null
+    ) config.dotfiles.github.token.file;
+    gossamer.enable = lib.mkDefault config.dotfiles.gossamer.enable;
+  };
 }
