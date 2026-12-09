@@ -4,13 +4,12 @@
 
 Hercules CI builds `herculesCI.onPush.default`: the x86_64-linux checks and packages, from `mynix.flakeModules.ci`.
 `nix flake check` does not evaluate `homeConfigurations`, so `perSystem.checks` exposes the activation packages of `erik@darter` and `generic@x86_64-linux`.
-CI builds no other x86_64-linux home configuration.
+CI builds no other home configuration; a darwin one would need a macOS runner, which spends Actions minutes.
 
 `.github/workflows/ci.yml` runs these jobs:
 
 - `nix`, the hosted jobs and the Hercules wait from `unmango/ci`'s `nix-ci.yml`.
-- `required`, the gate for `main`'s ruleset: it needs `nix` and `darwin`.
-- `darwin`, on `macos-latest` (Apple Silicon): a real build of `generic@aarch64-darwin`.
+- `required`, the gate for `main`'s ruleset: it needs `nix`.
 - `image`, on pushes to `main` once `required` passes: pushes `packages.container` to `ghcr.io/unstoppablemango/dotfiles` as `:latest` and `:<short-sha>`.
 
 ## Cachix
