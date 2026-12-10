@@ -1,10 +1,17 @@
 {
+  pkgs,
   lib,
   config,
   ...
 }:
 let
   cfg = config.dotfiles.ai;
+
+  defaultSrc = pkgs.fetchgit {
+    url = "https://gitea.thecluster.io/unmango/ai";
+    rev = "881357b4b823b3be862c4b032d0012b23bb22df3";
+    hash = "sha256-o3Aorn4oQRYML945IdnvaNlq/ZrVv0deL5WvmbioZvU=";
+  };
 in
 {
   options.dotfiles.ai.radeonNeon = {
@@ -16,6 +23,8 @@ in
 
     src = lib.mkOption {
       type = lib.types.path;
+      default = defaultSrc;
+      defaultText = lib.literalExpression "pkgs.fetchgit { url = \"https://gitea.thecluster.io/unmango/ai\"; ... }";
       description = "Checkout of https://gitea.thecluster.io/unmango/ai, which holds the plugin at plugins/radeon-neon.";
     };
   };
