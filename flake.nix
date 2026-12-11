@@ -179,6 +179,15 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    unmango-ai = {
+      url = "git+https://gitea.thecluster.io/unmango/ai";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-parts.follows = "flake-parts";
+      inputs.systems.follows = "systems";
+      inputs.treefmt-nix.follows = "treefmt-nix";
+      inputs.mangonix.follows = "mynix";
+    };
+
     mattpocock-skills = {
       url = "github:mattpocock/skills";
       flake = false;
@@ -214,6 +223,7 @@
           dotfiles.imports = with inputs; [
             nix2git.homeModules.nix2git
             tdl.homeModules.tdl
+            unmango-ai.homeModules.default
             ./modules
           ];
         };
