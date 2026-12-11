@@ -42,6 +42,8 @@ Use Conventional Commits prefixes (`feat:`, `fix:`, `chore:`, `deps:`, `docs:`, 
 
 In repos using release-please (a `chore(main): release ...` PR appears in history), never hand-edit version numbers or CHANGELOG entries; let the release-please PR handle it.
 
+When writing a PR body, use the `mattpocock-skills:pr` skill.
+
 ## Shell autoload issue
 
 zsh with Prezto registers system commands (`make`, `diff`, and others) as autoloaded wrapper functions.
