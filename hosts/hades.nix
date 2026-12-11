@@ -52,6 +52,7 @@
       claudeDesktop.enable = true;
       cursor.editor.enable = true;
       remoteControl.enable = true;
+      t3code.enable = true;
     };
 
     bizhawk.enable = true;

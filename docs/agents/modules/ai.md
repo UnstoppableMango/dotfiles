@@ -11,6 +11,9 @@ Each MCP integration and third-party service (aws, azure, cloudflare, figma, sla
 - `checkout-root.nix` renders `checkout-root.md` to `~/src/AGENTS.md` with a `CLAUDE.md` include beside it, so conventions spanning the whole checkout root are stated once.
   The document is `dotfiles.ai.checkoutRoot.context`; a consumer supplies their own or sets it to null.
 - `omnigent.nix` installs omnigent and runs its server and host daemon; its model provider comes from `openrouter/omnigent.nix`.
+- `t3code.nix` runs `t3 serve --lan` as a user service rather than `t3 service install`, which manages its own downloaded runtime.
+  It listens on every interface and admits only paired devices; `t3 connect`, run once, adds T3 Connect's relay for access from outside the LAN.
+  The tailnet on hades is the work account's, with shields up, so it is not a route for erik's phone.
 - `github.nix` wraps `claude` and `copilot` to export `GITHUB_PERSONAL_ACCESS_TOKEN` from the decrypted token file at launch, since both the Claude `github` plugin and Copilot CLI expand that variable in the server's `Authorization` header.
   The remote-control unit runs the wrapped `claude` through `finalPackage`.
 - `mattpocock.nix` installs https://github.com/mattpocock/skills from `dotfiles.ai.mattpocock.src`.

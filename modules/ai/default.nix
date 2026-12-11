@@ -58,6 +58,7 @@ in
     ./remote-control.nix
     ./rust.nix
     ./slack.nix
+    ./t3code.nix
     ./tdd-orchestrator.nix
     ./terraform.nix
     ./typescript.nix
