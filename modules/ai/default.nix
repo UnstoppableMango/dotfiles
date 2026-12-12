@@ -11,6 +11,8 @@
     ./moer.nix
     ./omnigent.nix
     ./ponytail.nix
+    ./radeon-neon.nix
+    ./t3code.nix
     ./tdd-orchestrator.nix
   ];
 

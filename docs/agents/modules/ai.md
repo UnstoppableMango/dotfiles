@@ -9,6 +9,9 @@ So do the MCP integrations and language servers (aws, azure, cloudflare, figma, 
 `comment-cleanup/`, `moer/`, and `tdd-orchestrator/` are skill submodules (a SKILL.md, plus agents for some).
 
 - `omnigent.nix` installs omnigent and runs its server and host daemon; its model provider comes from `openrouter/omnigent.nix`.
+- `t3code.nix` runs `t3 serve --lan` as a user service rather than `t3 service install`, which manages its own downloaded runtime.
+  It listens on every interface and admits only paired devices; `t3 connect`, run once, adds T3 Connect's relay for access from outside the LAN.
+  The tailnet on hades is the work account's, with shields up, so it is not a route for erik's phone.
 - `mattpocock.nix` installs https://github.com/mattpocock/skills from `dotfiles.ai.mattpocock.src`.
   Copilot CLI's skill list is read from that checkout's `.claude-plugin/plugin.json`, the same list the Claude Code plugin loads.
 

@@ -27,4 +27,5 @@
   # Public DNS points at Cloudflare's proxy, which does not carry port 22.
   programs.ssh.settings."gitea.thecluster.io".HostName = "gitea.thecluster.lan";
   dotfiles.ai.mattpocock.src = inputs.mattpocock-skills;
+  dotfiles.ai.radeonNeon.src = inputs.unmango-ai;
 }

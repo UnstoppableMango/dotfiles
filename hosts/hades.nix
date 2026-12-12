@@ -55,6 +55,7 @@
 
     ai = {
       claudeDesktop.enable = true;
+      t3code.enable = true;
     };
 
     bizhawk.enable = true;

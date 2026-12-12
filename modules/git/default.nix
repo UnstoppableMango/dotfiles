@@ -68,6 +68,6 @@ in
       extensions = [ pkgs.gh-stack ];
     };
 
-    home.packages = [ pkgs.tea ];
+    home.packages = [ pkgs.gitea-cli ];
   };
 }
