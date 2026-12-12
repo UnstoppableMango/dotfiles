@@ -1248,6 +1248,7 @@
         "systems": "systems",
         "tdl": "tdl",
         "treefmt-nix": "treefmt-nix",
+        "unmango-ai": "unmango-ai",
         "ux": "ux",
         "zed": "zed"
       }
@@ -1518,6 +1519,38 @@
         "owner": "numtide",
         "repo": "treefmt-nix",
         "type": "github"
+      }
+    },
+    "unmango-ai": {
+      "inputs": {
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "mangonix": [
+          "mynix"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "systems": [
+          "systems"
+        ],
+        "treefmt-nix": [
+          "treefmt-nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796964392,
+        "narHash": "sha256-sIFE1EmcnLv2XlNqK21EVwljdHHHrh4MEMU9LWWt7rE=",
+        "ref": "refs/heads/main",
+        "rev": "f23c929198758238d71087bc8567f26d6b090d14",
+        "revCount": 8,
+        "type": "git",
+        "url": "https://gitea.thecluster.io/unmango/ai"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://gitea.thecluster.io/unmango/ai"
       }
     },
     "ux": {

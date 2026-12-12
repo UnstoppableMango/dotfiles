@@ -40,3 +40,9 @@ The file route rather than `OCO_API_KEY`, since the `prepare-commit-msg` hook al
 The helper is set per URL, not globally, because a global oauth helper also starts a browser login for github.com, gitlab.com, and other hosts it knows.
 The `cache` helper comes before it, since git-credential-oauth only generates tokens and stores nothing.
 A host named `gitea.*` or `forgejo.*` uses the client that Gitea and Forgejo preregister, so it needs no client ID.
+
+## Gitea CLI
+
+The module installs `gitea-cli` (`gt`), Gitea's official CLI, which replaced `tea` and needs Gitea 28 or newer.
+`home/git.nix` sets `GITEA_CLI_HOST` rather than `default_host` in `config.yml`, since gt writes that file itself.
+Credentials stay out of the flake: run `gt auth login` once per machine, which keeps the token in the OS keyring.

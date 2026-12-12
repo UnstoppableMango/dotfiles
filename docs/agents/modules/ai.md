@@ -9,6 +9,9 @@ Each MCP integration and third-party service (aws, azure, cloudflare, figma, sla
 `comment-cleanup/`, `moer/`, `nix-skill/`, and `tdd-orchestrator/` are skill submodules (a SKILL.md, plus agents for some).
 
 - `omnigent.nix` installs omnigent and runs its server and host daemon; its model provider comes from `openrouter/omnigent.nix`.
+- `t3code.nix` runs `t3 serve --lan` as a user service rather than `t3 service install`, which manages its own downloaded runtime.
+  It listens on every interface and admits only paired devices; `t3 connect`, run once, adds T3 Connect's relay for access from outside the LAN.
+  The tailnet on hades is the work account's, with shields up, so it is not a route for erik's phone.
 - `github.nix` wraps `claude` and `copilot` to export `GITHUB_PERSONAL_ACCESS_TOKEN` from the decrypted token file at launch, since both the Claude `github` plugin and Copilot CLI expand that variable in the server's `Authorization` header.
   The remote-control unit runs the wrapped `claude` through `finalPackage`.
   It also adds the Claude `github` plugin, unless `ghAuth` swaps it for a `gh auth token` headersHelper.
