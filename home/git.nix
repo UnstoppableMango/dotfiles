@@ -1,4 +1,7 @@
 {
+  # gt, the Gitea CLI, defaults to this instance; `gt auth login` stores the token.
+  home.sessionVariables.GITEA_CLI_HOST = "https://gitea.thecluster.io";
+
   programs.git = {
     settings = {
       user = {

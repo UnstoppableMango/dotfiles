@@ -192,6 +192,11 @@
       url = "github:mattpocock/skills";
       flake = false;
     };
+
+    unmango-ai = {
+      url = "git+https://gitea.thecluster.io/unmango/ai";
+      flake = false;
+    };
   };
 
   outputs =

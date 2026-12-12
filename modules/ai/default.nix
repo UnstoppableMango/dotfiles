@@ -54,9 +54,11 @@ in
     ./playwright.nix
     ./ponytail.nix
     ./pulumi.nix
+    ./radeon-neon.nix
     ./remote-control.nix
     ./rust.nix
     ./slack.nix
+    ./t3code.nix
     ./tdd-orchestrator.nix
     ./terraform.nix
     ./typescript.nix
