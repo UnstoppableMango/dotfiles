@@ -37,7 +37,7 @@ in
   config = lib.mkIf (cfg.enable && crush.enable && ai.enable && ai.crush.enable) {
     # OpenRouter is in Crush's built-in provider catalog, so the key is the
     # only setting it needs. crushrc reads it each time Crush starts.
-    dotfiles.ai.crush.crushrc = ''
+    unmango.ai.crush.crushrc = ''
       provider add openrouter --api-key "$(${apiKey})"
       model large ${lib.escapeShellArg "openrouter/${crush.model}"}
       model small ${lib.escapeShellArg "openrouter/${crush.smallModel}"}

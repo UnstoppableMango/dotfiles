@@ -12,6 +12,8 @@ in
   # Pop!_OS, not NixOS.
   targets.genericLinux.enable = true;
 
+  unmango.ai.enable = true;
+
   dotfiles = {
     git.enable = true;
     git.gitkraken.enable = true;
@@ -37,7 +39,6 @@ in
     python.enable = true;
 
     ai = {
-      enable = true;
       # From Anthropic's apt repo: the FHS sandbox hides the host's /usr,
       # which breaks fontconfig and link opening on Pop!_OS.
       claudeDesktop.enable = false;

@@ -71,6 +71,14 @@
     file."${config.programs.claude-code.configDir}/settings.json".force = true;
   };
 
+  unmango.ai = {
+    enable = true;
+    copilot.enable = false;
+    crush.enable = false;
+    cursor.cli.enable = false;
+    opencode.enable = false;
+  };
+
   dotfiles = {
     git.enable = true;
     ssh.enable = true;
@@ -107,17 +115,11 @@
     k9s.enable = false;
 
     ai = {
-      enable = true;
-
       # gh holds the GitHub App token the-cluster's sidecar rotates hourly.
       github.ghAuth = true;
 
-      copilot.enable = false;
-      crush.enable = false;
-      cursor.cli.enable = false;
       coderabbit.enable = false;
       omnigent.enable = false;
-      opencode.enable = false;
 
       # Default on; they need a display or toolchains the image lacks.
       azure.enable = false;

@@ -192,7 +192,6 @@
       url = "github:mattpocock/skills";
       flake = false;
     };
-
   };
 
   outputs =

@@ -10,6 +10,8 @@ in
     stateVersion = "25.05";
   };
 
+  unmango.ai.enable = true;
+
   dotfiles = {
     git.enable = true;
     gnupg.enable = true;
@@ -35,7 +37,6 @@ in
     python.enable = true;
 
     ai = {
-      enable = true;
       claudeDesktop.enable = true;
     };
 

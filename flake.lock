@@ -1540,11 +1540,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796964101,
-        "narHash": "sha256-4EZpkn1I2MyV1frLrbzT5LwC46wcI0aG02IoYcPCQ/w=",
+        "lastModified": 1796964392,
+        "narHash": "sha256-sIFE1EmcnLv2XlNqK21EVwljdHHHrh4MEMU9LWWt7rE=",
         "ref": "refs/heads/main",
-        "rev": "0cdc49041bdf4271de6cc9a37ea62b9a23e9628b",
-        "revCount": 7,
+        "rev": "f23c929198758238d71087bc8567f26d6b090d14",
+        "revCount": 8,
         "type": "git",
         "url": "https://gitea.thecluster.io/unmango/ai"
       },

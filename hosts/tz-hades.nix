@@ -12,6 +12,13 @@
     stateVersion = "26.05";
   };
 
+  unmango.ai = {
+    enable = true;
+    copilot.enable = false;
+    cursor.cli.enable = false;
+    opencode.enable = false;
+  };
+
   dotfiles = {
     fonts.enable = true;
     git.enable = true;
@@ -32,17 +39,12 @@
     vscode.enable = true;
 
     ai = {
-      enable = true;
-
       # gh holds the token, from `gh auth login`.
       github.ghAuth = true;
       slack.enable = true;
 
-      copilot.enable = false;
-      cursor.cli.enable = false;
       coderabbit.enable = false;
       omnigent.enable = false;
-      opencode.enable = false;
 
       # Toolchains work does not use.
       azure.enable = false;

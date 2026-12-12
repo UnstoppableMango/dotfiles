@@ -28,7 +28,7 @@ in
     programs.claude-code.plugins = { inherit ponytail; };
 
     programs.github-copilot-cli.skills.ponytail = "${ponytail}/skills/ponytail";
-    dotfiles.ai.crush.crushrc = "option skill-path ${ponytail}/skills";
+    unmango.ai.crush.crushrc = "option skill-path ${ponytail}/skills";
 
     home.packages = [ pkgs.nodejs ];
   };

@@ -112,7 +112,7 @@ Defaults that are mine rather than everyone's, and that you will probably want t
 | `dotfiles.neovim.defaultConfig`     | `true`, the bundled nixvim config           |
 | `dotfiles.zsh.p10kConfig`           | the bundled `.p10k.zsh`                     |
 | `dotfiles.zed.extensions`           | the bundled extension list                  |
-| `dotfiles.ai.checkoutRoot.context`  | the bundled `~/src` checkout-root doc       |
+| `unmango.ai.checkoutRoot.context`   | the bundled `~/src` checkout-root doc       |
 | `programs.kitty.settings`           | my fonts, layout, and background            |
 | `programs.k9s.settings.k9s.ui.skin` | `pink`                                      |
 | `programs.zed-editor.userSettings`  | Copilot on, telemetry metrics off           |

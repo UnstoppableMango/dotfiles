@@ -10,6 +10,14 @@ let
 
   url = "https://api.githubcopilot.com/mcp/";
 
+  # Official Anthropic plugin marketplace: https://github.com/anthropics/claude-plugins-official
+  claudePluginsOfficial = pkgs.fetchFromGitHub {
+    owner = "anthropics";
+    repo = "claude-plugins-official";
+    rev = "67a666efc8524ff7abaa266f84e514aa77aee48f";
+    sha256 = "sha256-PZNjydvhQh2fSbIxRk6+5plJMdD5cYLwZsHNzh3Eowg=";
+  };
+
   # The `${...}` is expanded by the reading client, not by nix. Copilot CLI and
   # Claude Code's `github` plugin both do so.
   server = {
@@ -71,7 +79,7 @@ in
       # wrappers export; crushrc is a shell, so it sets the variable itself
       # ahead of the `mcp add` that reads it.
       (lib.mkIf (cfg.github.ghAuth || token.secret != null) {
-        dotfiles.ai.crush.crushrc = lib.mkBefore ''
+        unmango.ai.crush.crushrc = lib.mkBefore ''
           GITHUB_PERSONAL_ACCESS_TOKEN="$(${
             if cfg.github.ghAuth then
               "${lib.getExe config.programs.gh.package} auth token"
@@ -79,6 +87,11 @@ in
               "cat ${lib.escapeShellArg token.file}"
           })"
         '';
+      })
+
+      # With ghAuth, the server below takes the plugin's place.
+      (lib.mkIf (!cfg.github.ghAuth) {
+        programs.claude-code.plugins.github = "${claudePluginsOfficial}/external_plugins/github";
       })
 
       (lib.mkIf cfg.github.ghAuth {
