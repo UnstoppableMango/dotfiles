@@ -78,7 +78,7 @@ Add this repo as an input, import `homeModules.dotfiles`, and turn on the module
           inputs.sops-nix.homeManagerModules.sops
           inputs.nix2git.homeModules.nix2git
 
-          # Every `dotfiles.*` option, plus tdl's `programs.tdl.*`.
+          # Every `dotfiles.*` option, plus tdl's `programs.tdl.*` and `unmango.ai.*`.
           dotfiles.homeModules.dotfiles
 
           {

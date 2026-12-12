@@ -2,6 +2,8 @@
 
 ## modules/ai/
 
+This config is moving to https://gitea.thecluster.io/unmango/ai, one slice at a time; the `unmango-ai` input imports its `homeModules.default` (`unmango.ai.*`) into `homeModules.dotfiles`.
+
 claude-code, github-copilot-cli, cursor-cli, and crush.
 Each MCP integration and third-party service (aws, azure, cloudflare, figma, slack, gossamer, per-language servers) gets its own `.nix` toggle file.
 `comment-cleanup/`, `moer/`, `nix-skill/`, and `tdd-orchestrator/` are skill submodules (a SKILL.md, plus agents for some).
