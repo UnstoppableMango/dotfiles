@@ -1522,13 +1522,29 @@
       }
     },
     "unmango-ai": {
-      "flake": false,
+      "inputs": {
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "mangonix": [
+          "mynix"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "systems": [
+          "systems"
+        ],
+        "treefmt-nix": [
+          "treefmt-nix"
+        ]
+      },
       "locked": {
-        "lastModified": 1796792637,
-        "narHash": "sha256-o3Aorn4oQRYML945IdnvaNlq/ZrVv0deL5WvmbioZvU=",
+        "lastModified": 1796964101,
+        "narHash": "sha256-4EZpkn1I2MyV1frLrbzT5LwC46wcI0aG02IoYcPCQ/w=",
         "ref": "refs/heads/main",
-        "rev": "881357b4b823b3be862c4b032d0012b23bb22df3",
-        "revCount": 4,
+        "rev": "0cdc49041bdf4271de6cc9a37ea62b9a23e9628b",
+        "revCount": 7,
         "type": "git",
         "url": "https://gitea.thecluster.io/unmango/ai"
       },
