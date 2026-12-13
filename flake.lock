@@ -185,6 +185,42 @@
         "type": "github"
       }
     },
+    "ci": {
+      "inputs": {
+        "flake-parts": [
+          "unmango-ai",
+          "flake-parts"
+        ],
+        "mangonix": [
+          "mynix"
+        ],
+        "nixpkgs": [
+          "unmango-ai",
+          "nixpkgs"
+        ],
+        "systems": [
+          "unmango-ai",
+          "systems"
+        ],
+        "treefmt-nix": [
+          "unmango-ai",
+          "treefmt-nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797140683,
+        "narHash": "sha256-SnaNcj7h7GRfM8jBBdmSJK0jFBhEH9kIOW0Ht7GD218=",
+        "ref": "refs/heads/main",
+        "rev": "c233ff6022af8eccbf68368c3efe6acdd9525a62",
+        "revCount": 2,
+        "type": "git",
+        "url": "https://gitea.thecluster.io/ai/ci"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://gitea.thecluster.io/ai/ci"
+      }
+    },
     "clan-core": {
       "inputs": {
         "data-mesher": "data-mesher",
@@ -1572,13 +1608,11 @@
     "unmango-ai": {
       "inputs": {
         "caveman": "caveman",
+        "ci": "ci",
         "flake-parts": [
           "flake-parts"
         ],
         "i-have-adhd": "i-have-adhd",
-        "mangonix": [
-          "mynix"
-        ],
         "mattpocock-skills": "mattpocock-skills",
         "nixpkgs": [
           "nixpkgs"
@@ -1592,11 +1626,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797122370,
-        "narHash": "sha256-WgL5aFw6gifZ6P2FXcMzQ7lwgxsBFvcN9NqI+GgAO/c=",
+        "lastModified": 1797140790,
+        "narHash": "sha256-eEVGdSTQ1UPPae6mD8sYebTgKUmvXrh9dXxhC14j69E=",
         "ref": "refs/heads/main",
-        "rev": "c2c3d3a4f807301bc12473ed20aa5161ceb471d1",
-        "revCount": 13,
+        "rev": "02333626aa5500cfc5349b67549e39195290d823",
+        "revCount": 18,
         "type": "git",
         "url": "https://gitea.thecluster.io/unmango/ai"
       },

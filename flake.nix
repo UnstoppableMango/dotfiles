@@ -185,7 +185,7 @@
       inputs.flake-parts.follows = "flake-parts";
       inputs.systems.follows = "systems";
       inputs.treefmt-nix.follows = "treefmt-nix";
-      inputs.mangonix.follows = "mynix";
+      inputs.ci.inputs.mangonix.follows = "mynix";
     };
   };
 
