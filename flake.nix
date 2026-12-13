@@ -187,11 +187,6 @@
       inputs.treefmt-nix.follows = "treefmt-nix";
       inputs.mangonix.follows = "mynix";
     };
-
-    mattpocock-skills = {
-      url = "github:mattpocock/skills";
-      flake = false;
-    };
   };
 
   outputs =
