@@ -8,7 +8,7 @@ Personalization enters only as a `dotfiles.<x>.<y>` option (data), never as a li
 - One directory per piece of software, each with a `default.nix`, and no category layer.
   `modules/default.nix` imports every subdirectory that has a `default.nix`, read from disk, so adding a module is creating the directory.
 - Every `dotfiles.*` module is off by default and every `config` block is `mkIf`-gated, so importing `homeModules.dotfiles` turns nothing on.
-  A sub-toggle may default on under its parent's `enable` (`dotfiles.signal.desktop`, `dotfiles.openrouter.<tool>.enable`).
+  A sub-toggle may default on under its parent's `enable` (`dotfiles.signal.desktop`).
 - Put a curated value any consumer would plausibly want here as an option default, or as `mkDefault` on the tool's settings: the nixvim LSP and plugin set (`dotfiles.neovim.defaultConfig`), the p10k config (`dotfiles.zsh.p10kConfig`), the Zed extension list (`dotfiles.zed.extensions`), kitty's font and colors, the k9s skin, and Zed's Copilot and telemetry settings.
   A consumer overrides with a plain assignment; there is no separate taste toggle.
 - Never set `nixpkgs.overlays`, `nixpkgs.config`, or `nix.package`; `hosts/common.nix` owns them (see [architecture](../docs/agents/architecture.md#nixpkgs-ownership)).

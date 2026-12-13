@@ -1,25 +1,26 @@
 # Graph Report - dotfiles  (2026-12-13)
 
 ## Corpus Check
-- 128 files · ~31,527 words
+- 35 files · ~10,430 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 6 file(s) not represented in the graph (top: (none) 4, .lock 1, .zsh 1)
+- Unclassified: 97 file(s) not represented in the graph (top: .nix 91, (none) 4, .lock 1)
+- WARNING: 97 of 133 files seen (73%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
 
 ## Summary
-- 576 nodes · 800 edges · 54 communities (37 shown, 17 thin omitted)
+- 568 nodes · 781 edges · 53 communities (36 shown, 17 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `64ee3319`
+- Built from commit: `86036212`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- openrouter/default.nix
+- ci.md
 - hades.settings.json
 - image
-- git/opencommit.nix
+- openrouter/default.nix
 - palette
 - ssh/default.nix
 - rosequartz/default.nix
@@ -27,7 +28,6 @@
 - hosts/hades.nix
 - copilot-setup-steps
 - ai/default.nix
-- modules/containers/default.nix
 - creation_rules
 - json.schemaDownload.trustedDomains
 - home/
@@ -40,10 +40,10 @@
 - i3 session
 - extends
 - [dockercompose]
-- i3/default.nix
+- home/default.nix
 - slip/default.nix
 - formatting
-- hyprland/default.nix
+- i3/default.nix
 - signal/default.nix
 - Architecture
 - [csharp]
@@ -82,11 +82,11 @@
 ## Import Cycles
 - None detected.
 
-## Communities (54 total, 17 thin omitted)
+## Communities (53 total, 17 thin omitted)
 
-### Community 0 - "openrouter/default.nix"
-Cohesion: 0.14
-Nodes (21): dotfiles.openrouter.apiKeyCommand, dotfiles.openrouter.apiKeyFile, dotfiles.openrouter.apiKeyPlaceholder, dotfiles.openrouter.apiKeySecret, dotfiles.openrouter.baseUrl, dotfiles.openrouter.crush.enable, dotfiles.openrouter.crush.model, dotfiles.openrouter.crush.smallModel (+13 more)
+### Community 0 - "ci.md"
+Cohesion: 0.50
+Nodes (3): Cachix, CI, CI and Cachix
 
 ### Community 1 - "hades.settings.json"
 Cohesion: 0.05
@@ -96,17 +96,17 @@ Nodes (39): chat.fontSize, chat.mcp.gallery.enabled, debug.internalConsoleOption
 Cohesion: 0.06
 Nodes (37): NEEDS, TOKEN, if, needs, permissions, runs-on, steps, jobs (+29 more)
 
-### Community 3 - "git/opencommit.nix"
-Cohesion: 0.10
-Nodes (17): renderValue, signerLine, dotfiles.git.localConfig, dotfiles.git.oauth.hosts, dotfiles.git.oauth.package, dotfiles.git.openCommit.apiKeySecret, dotfiles.git.openCommit.enable, dotfiles.git.openCommit.mode (+9 more)
+### Community 3 - "openrouter/default.nix"
+Cohesion: 0.07
+Nodes (32): renderValue, signerLine, dotfiles.git.gitkraken.package, dotfiles.git.localConfig, dotfiles.git.oauth.hosts, dotfiles.git.oauth.package, dotfiles.git.openCommit.apiKeySecret, dotfiles.git.openCommit.enable (+24 more)
 
 ### Community 4 - "palette"
 Cohesion: 0.09
 Nodes (21): author, name, palette, base00, base01, base02, base03, base04 (+13 more)
 
 ### Community 5 - "ssh/default.nix"
-Cohesion: 0.18
-Nodes (8): dotfiles.ai.radeonNeon.enable, dotfiles.ai.radeonNeon.src, dotfiles.onePassword.enable, dotfiles.ssh.certAuthorities, dotfiles.ssh.hostKeyAliasDomain, dotfiles.ssh.hosts, dotfiles.ssh.identityFiles, dotfiles.ssh.primaryIdentityFile
+Cohesion: 0.13
+Nodes (10): downloadedAs, dotfiles.ai.radeonNeon.enable, dotfiles.ai.radeonNeon.src, dotfiles.ssh.certAuthorities, dotfiles.ssh.hostKeyAliasDomain, dotfiles.ssh.hosts, dotfiles.ssh.identityFiles, dotfiles.ssh.primaryIdentityFile (+2 more)
 
 ### Community 6 - "rosequartz/default.nix"
 Cohesion: 0.12
@@ -117,8 +117,8 @@ Cohesion: 0.09
 Nodes (21): author, name, palette, base00, base01, base02, base03, base04 (+13 more)
 
 ### Community 8 - "hosts/hades.nix"
-Cohesion: 0.06
-Nodes (51): outputs, isModule, downloadedAs, dotfiles.ai.claudeDesktop.enable, dotfiles.ai.coderabbit.enable, dotfiles.ai.omnigent.enable, dotfiles.bizhawk.enable, dotfiles.bizhawk.package (+43 more)
+Cohesion: 0.07
+Nodes (46): outputs, isModule, dotfiles.ai.claudeDesktop.enable, dotfiles.ai.coderabbit.enable, dotfiles.ai.omnigent.enable, dotfiles.c.enable, dotfiles.containers.enable, dotfiles.dotnet.enable (+38 more)
 
 ### Community 9 - "copilot-setup-steps"
 Cohesion: 0.11
@@ -127,10 +127,6 @@ Nodes (17): permissions, runs-on, steps, jobs, copilot-setup-steps, name, on, pu
 ### Community 10 - "ai/default.nix"
 Cohesion: 0.06
 Nodes (27): dotfiles.ai.claudeDesktop.package, dotfiles.ai.coderabbit.apiKeySecret, dotfiles.ai.coderabbit.autoUpdate, dotfiles.ai.coderabbit.package, dotfiles.ai.coderabbit.region, dotfiles.ai.ghStack.enable, dotfiles.ai.omnigent.autostart, dotfiles.ai.omnigent.caBundle (+19 more)
-
-### Community 11 - "modules/containers/default.nix"
-Cohesion: 0.25
-Nodes (6): dotfiles.containers.podmanAutostart, dotfiles.containers.podmanSocket, dotfiles.containers.registryCAs, dotfiles.containers.sharedAuth, dotfiles.containers.tui, dotfiles.containers.userRegistryConfig
 
 ### Community 12 - "creation_rules"
 Cohesion: 0.33
@@ -176,9 +172,9 @@ Nodes (4): extends, $schema, github>UnstoppableMango/renovate-config, github>Uns
 Cohesion: 0.40
 Nodes (5): [dockercompose], editor.autoIndent, editor.defaultFormatter, editor.insertSpaces, editor.tabSize
 
-### Community 42 - "i3/default.nix"
-Cohesion: 0.06
-Nodes (18): exec, line, dotfiles.emacs.enable, dotfiles.gnome.enable, dotfiles.gossamer.enable, dotfiles.i3.applets, dotfiles.i3.autostart, dotfiles.i3.familiarKeys (+10 more)
+### Community 42 - "home/default.nix"
+Cohesion: 0.08
+Nodes (12): dotfiles.containers.podmanAutostart, dotfiles.containers.podmanSocket, dotfiles.containers.registryCAs, dotfiles.containers.sharedAuth, dotfiles.containers.tui, dotfiles.containers.userRegistryConfig, dotfiles.emacs.enable, dotfiles.gossamer.enable (+4 more)
 
 ### Community 43 - "slip/default.nix"
 Cohesion: 0.40
@@ -188,9 +184,9 @@ Nodes (4): dotfiles.slip.notebook.init, dotfiles.slip.notebook.path, dotfiles.sl
 Cohesion: 0.50
 Nodes (4): command, formatting, nix.serverSettings, nil
 
-### Community 54 - "hyprland/default.nix"
-Cohesion: 0.20
-Nodes (9): bind, exec, dpms, dotfiles.hyprland.enable, dotfiles.hyprland.fileManager, dotfiles.hyprland.lock.enable, dotfiles.hyprland.menu, dotfiles.hyprland.terminal (+1 more)
+### Community 54 - "i3/default.nix"
+Cohesion: 0.07
+Nodes (24): bind, exec, dpms, exec, line, dotfiles.bizhawk.enable, dotfiles.bizhawk.package, dotfiles.brave.enable (+16 more)
 
 ### Community 62 - "Architecture"
 Cohesion: 0.29
@@ -221,8 +217,8 @@ Cohesion: 0.33
 Nodes (6): git, Gitea CLI, Local config, OAuth, opencommit, Signing
 
 ### Community 85 - "hosts/AGENTS.md"
-Cohesion: 0.13
-Nodes (11): Cachix, CI, CI and Cachix, Check, Deploy, Sign in, tz: first login on hades, common.nix (+3 more)
+Cohesion: 0.18
+Nodes (8): Check, Deploy, Sign in, tz: first login on hades, common.nix, Configurations, hosts/, Rules
 
 ### Community 86 - "Toolchains"
 Cohesion: 0.50
@@ -233,24 +229,24 @@ Cohesion: 0.50
 Nodes (4): Drift signals, Module notes, modules/, Rules
 
 ## Knowledge Gaps
-- **84 isolated node(s):** `github>UnstoppableMango/renovate-config`, `github>UnstoppableMango/renovate-config:nix`, `dotfiles.ai.claudeDesktop.package`, `dotfiles.ai.coderabbit.package`, `dotfiles.ai.coderabbit.apiKeySecret` (+79 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 328 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **79 isolated node(s):** `github>UnstoppableMango/renovate-config`, `github>UnstoppableMango/renovate-config:nix`, `dotfiles.openrouter.apiKeyCommand`, `dotfiles.openrouter.apiKeyPlaceholder`, `dotfiles.openrouter.omnigent.default` (+74 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 323 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **17 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `dotfiles.git.enable` connect `hosts/hades.nix` to `openrouter/default.nix`, `git/opencommit.nix`?**
+- **Why does `dotfiles.git.enable` connect `hosts/hades.nix` to `openrouter/default.nix`?**
   _High betweenness centrality (0.036) - this node is a cross-community bridge._
-- **What connects `github>UnstoppableMango/renovate-config`, `github>UnstoppableMango/renovate-config:nix`, `dotfiles.ai.claudeDesktop.package` to the rest of the system?**
-  _84 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `openrouter/default.nix` be split into smaller, more focused modules?**
-  _Cohesion score 0.14245014245014245 - nodes in this community are weakly interconnected._
-- **Why does `dotfiles.stylix.enable` connect `hosts/hades.nix` to `i3/default.nix`, `hyprland/default.nix`?**
-  _High betweenness centrality (0.022) - this node is a cross-community bridge._
+- **What connects `github>UnstoppableMango/renovate-config`, `github>UnstoppableMango/renovate-config:nix`, `dotfiles.openrouter.apiKeyCommand` to the rest of the system?**
+  _79 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `hades.settings.json` be split into smaller, more focused modules?**
   _Cohesion score 0.05 - nodes in this community are weakly interconnected._
-- **Why does `dotfiles.openrouter.apiKeySecret` connect `openrouter/default.nix` to `i3/default.nix`?**
-  _High betweenness centrality (0.014) - this node is a cross-community bridge._
+- **Why does `dotfiles.stylix.enable` connect `i3/default.nix` to `hosts/hades.nix`?**
+  _High betweenness centrality (0.022) - this node is a cross-community bridge._
 - **Should `image` be split into smaller, more focused modules?**
   _Cohesion score 0.05832147937411095 - nodes in this community are weakly interconnected._
+- **Why does `dotfiles.gossamer.enable` connect `home/default.nix` to `hosts/hades.nix`, `ai/default.nix`?**
+  _High betweenness centrality (0.014) - this node is a cross-community bridge._
+- **Should `openrouter/default.nix` be split into smaller, more focused modules?**
+  _Cohesion score 0.06755260243632337 - nodes in this community are weakly interconnected._

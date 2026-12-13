@@ -5,7 +5,7 @@
   ...
 }:
 let
-  cfg = config.unmango.ai.openrouter;
+  openrouter = config.unmango.ai.openrouter;
   inherit (config.dotfiles.openrouter) omnigent;
   inherit (config.dotfiles) ai;
 
@@ -16,9 +16,9 @@ let
   entry = {
     kind = "key";
     openai = {
-      base_url = cfg.baseUrl;
+      base_url = openrouter.baseUrl;
       wire_api = "chat";
-      auth_command = "cat ${cfg.apiKeyFile}";
+      auth_command = "cat ${openrouter.apiKeyFile}";
     }
     // lib.optionalAttrs (omnigent.models != { }) { inherit (omnigent) models; };
   }
@@ -33,7 +33,7 @@ in
     enable = lib.mkOption {
       type = lib.types.bool;
       # It reads the key from a file, which `apiKeyCommand` alone does not give.
-      default = cfg.apiKeySecret != null;
+      default = openrouter.apiKeySecret != null;
       defaultText = lib.literalExpression "config.unmango.ai.openrouter.apiKeySecret != null";
       description = ''
         Register OpenRouter under `providers.openrouter` in
@@ -57,7 +57,7 @@ in
     models = lib.mkOption {
       type = lib.types.attrsOf lib.types.str;
       default = {
-        default = cfg.models.default;
+        default = openrouter.models.default;
       };
       defaultText = lib.literalExpression "{ default = config.unmango.ai.openrouter.models.default; }";
       description = ''
@@ -67,7 +67,7 @@ in
     };
   };
 
-  config = lib.mkIf (cfg.enable && omnigent.enable && ai.enable && ai.omnigent.enable) {
+  config = lib.mkIf (openrouter.enable && omnigent.enable && ai.enable && ai.omnigent.enable) {
     # omnigent owns the rest of this file (`host.host_id`, `config set --global`).
     home.activation.omnigentProviders = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
       $DRY_RUN_CMD mkdir -p ${lib.escapeShellArg omnigentHome}

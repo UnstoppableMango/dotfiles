@@ -5,7 +5,7 @@
   ...
 }:
 let
-  cfg = config.unmango.ai.openrouter;
+  openrouter = config.unmango.ai.openrouter;
   inherit (config.dotfiles.openrouter) zed;
   pkg = pkgs.zed-editor;
 
@@ -16,7 +16,7 @@ let
     nativeBuildInputs = [ pkgs.makeWrapper ];
     postBuild = ''
       wrapProgram $out/bin/${pkg.meta.mainProgram} \
-        --run 'export OPENROUTER_API_KEY="$(cat ${cfg.apiKeyFile})"'
+        --run 'export OPENROUTER_API_KEY="$(cat ${openrouter.apiKeyFile})"'
     '';
     inherit (pkg) meta;
     # programs.zed-editor.installRemoteServer reads both off the package.
@@ -30,7 +30,7 @@ in
     enable = lib.mkOption {
       type = lib.types.bool;
       # It reads the key from a file, which `apiKeyCommand` alone does not give.
-      default = cfg.apiKeySecret != null;
+      default = openrouter.apiKeySecret != null;
       defaultText = lib.literalExpression "config.unmango.ai.openrouter.apiKeySecret != null";
       description = ''
         OpenRouter as the Zed agent's model provider. The key reaches Zed
@@ -41,17 +41,17 @@ in
 
     model = lib.mkOption {
       type = lib.types.str;
-      default = cfg.models.default;
+      default = openrouter.models.default;
       defaultText = lib.literalExpression "config.unmango.ai.openrouter.models.default";
       description = "OpenRouter model id the Zed agent defaults to.";
     };
   };
 
-  config = lib.mkIf (cfg.enable && zed.enable && config.dotfiles.zed.enable) {
+  config = lib.mkIf (openrouter.enable && zed.enable && config.dotfiles.zed.enable) {
     programs.zed-editor = {
       package = lib.mkDefault wrapped;
       userSettings = {
-        language_models.open_router.api_url = cfg.baseUrl;
+        language_models.open_router.api_url = openrouter.baseUrl;
         agent.default_model = {
           provider = "openrouter";
           inherit (zed) model;
