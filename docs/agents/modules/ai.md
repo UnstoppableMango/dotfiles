@@ -3,9 +3,9 @@
 ## modules/ai/
 
 This config lives in https://gitea.thecluster.io/unmango/ai, a Distribution of Components from the Gitea `ai` org; the `unmango-ai` input imports its `homeModules.default` into `homeModules.dotfiles`.
-Each Component declares `ai.<component>.*` (`ai.claude`, `ai.mcp`, `ai.router`, ...); set those, not their `unmango.ai.*` or `dotfiles.ai.*` aliases, which warn.
+Each Component declares `ai.<component>.*` (`ai.claude`, `ai.mcp`, `ai.router`, ...); set those, not the `unmango.ai.*` or `dotfiles.ai.*` aliases unmango/ai keeps for them, which warn.
 
-The agent setup (Claude Code, Copilot CLI, Crush, Cursor, OpenCode, the checkout root) and `global-context.md` live there; `unmango.ai.enable` turns it on, and Remote Control is `ai.claude.remoteControl`.
+The agent setup (Claude Code, Copilot CLI, Crush, Cursor, OpenCode) and `global-context.md` live there under `unmango.ai.*`, which `unmango.ai.enable` turns on; Remote Control is `ai.claude.remoteControl` and the checkout root `ai.workflow.checkoutRoot`.
 So do the MCP integrations and language servers under `ai.mcp` (aws, azure, cloudflare, figma, slack, gossamer, the `github` server and its token wrapper); `default.nix` hands them `dotfiles.github.token` and `dotfiles.gossamer.enable`.
 So do the own Skills (moer, comment-cleanup, tdd-orchestrator) and the Source pins (mattpocock, i-have-adhd, ponytail, caveman), which are that repo's flake inputs; dotfiles pins no Source.
 So does OpenRouter (`ai.router`); see [modules/openrouter/](#modulesopenrouter).
@@ -24,7 +24,7 @@ The key comes from `dotfiles.ai.coderabbit.apiKeySecret`, and it has to be an ag
 
 ## modules/openrouter/
 
-OpenRouter itself (the key, the model tiers) and its Crush and opencode integrations live in ai/router under `ai.router`; the old `unmango.ai.openrouter.*` and `dotfiles.openrouter.*` names are aliases.
+OpenRouter itself (the key, the model tiers) lives in ai/router under `ai.router`, and its Crush and opencode integrations in unmango/ai under `unmango.ai.openrouter`; that prefix and `dotfiles.openrouter` keep aliases of the `ai.router` leaves.
 `home/` names the key's `sops.secrets` entry in `ai.router.apiKeySecret`.
 What remains here are the integrations for tools dotfiles owns, each declaring `dotfiles.openrouter.<tool>.enable` (on by default) plus a model option defaulting to a tier, active only when OpenRouter and the tool are both enabled.
 

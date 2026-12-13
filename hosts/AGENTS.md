@@ -45,7 +45,7 @@ A host file lists the modules it turns on, plus what is true of that machine alo
   Like `server.nix` it skips the rest of `home/`, so it holds no sops secrets and GNOME runs without erik's dconf preferences.
 - `tz-hades.nix`: erik's work account on hades.
   The nixos repo creates the account, makes zsh its shell, and installs the `home-manager` CLI, the 1Password app, and Tailscale for it.
-  It carries the work toolchain (TypeScript with corepack for yarn, Python, VS Code, Claude Code and Crush, Chrome, Slack, Zoom, the AWS CLI) and 1Password as its SSH agent and signer, and nothing identifying: https://github.com/erasmussen-tz/dotfiles extends it with the git identity and signing key, AWS profiles, and `dotfiles.openrouter.apiKeyCommand`.
+  It carries the work toolchain (TypeScript with corepack for yarn, Python, VS Code, Claude Code and Crush, Chrome, Slack, Zoom, the AWS CLI) and 1Password as its SSH agent and signer, and nothing identifying: https://github.com/erasmussen-tz/dotfiles extends it with the git identity and signing key, AWS profiles, and `ai.router.apiKeyCommand`.
   tz has no sops; its secrets stay in 1Password.
   [`docs/tz.md`](../docs/tz.md) is the first-login runbook: the deploy, the switch, and the sign-ins no configuration can do.
 - `generic.nix`: turns most modules on, imports nothing from `home/`, and sets a throwaway account whose home directory follows the platform, so `homeModules.dotfiles` is built here rather than first breaking in someone else's flake.
