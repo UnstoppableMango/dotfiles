@@ -30,7 +30,9 @@ in
     };
   };
 
-  config = lib.mkIf (cfg.enable && cfg.claudeDesktop.enable && cfg.claudeDesktop.package != null) {
-    home.packages = [ cfg.claudeDesktop.package ];
-  };
+  config =
+    lib.mkIf (config.unmango.ai.enable && cfg.claudeDesktop.enable && cfg.claudeDesktop.package != null)
+      {
+        home.packages = [ cfg.claudeDesktop.package ];
+      };
 }

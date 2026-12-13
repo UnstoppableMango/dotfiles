@@ -25,8 +25,9 @@
   unmango.ai = {
     enable = true;
     cursor.editor.enable = true;
-    remoteControl.enable = true;
   };
+
+  ai.claude.remoteControl.enable = true;
 
   dotfiles = {
     git.enable = true;

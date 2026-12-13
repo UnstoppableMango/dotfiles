@@ -29,7 +29,7 @@ in
     };
   };
 
-  config = lib.mkIf (cfg.enable && cfg.radeonNeon.enable) {
+  config = lib.mkIf (config.unmango.ai.enable && cfg.radeonNeon.enable) {
     programs.claude-code.plugins.radeon-neon = "${cfg.radeonNeon.src}/plugins/radeon-neon";
   };
 }

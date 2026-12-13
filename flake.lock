@@ -44,6 +44,43 @@
         "type": "github"
       }
     },
+    "ai-nix": {
+      "inputs": {
+        "ci": [
+          "unmango-ai",
+          "ci"
+        ],
+        "flake-parts": [
+          "unmango-ai",
+          "flake-parts"
+        ],
+        "nixpkgs": [
+          "unmango-ai",
+          "nixpkgs"
+        ],
+        "systems": [
+          "unmango-ai",
+          "systems"
+        ],
+        "treefmt-nix": [
+          "unmango-ai",
+          "treefmt-nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797145676,
+        "narHash": "sha256-tDNeoQxUFdeu2CACj5bD2cGiZzB0tt8kCTGq4TqPhEU=",
+        "ref": "refs/heads/main",
+        "rev": "582d9bd53770d55b8b340cea125e6f34a3bcfc28",
+        "revCount": 2,
+        "type": "git",
+        "url": "https://gitea.thecluster.io/ai/nix"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://gitea.thecluster.io/ai/nix"
+      }
+    },
     "apimachinery": {
       "flake": false,
       "locked": {
@@ -253,6 +290,46 @@
       "original": {
         "type": "tarball",
         "url": "https://git.clan.lol/clan/clan-core/archive/main.tar.gz"
+      }
+    },
+    "claude": {
+      "inputs": {
+        "ci": [
+          "unmango-ai",
+          "ci"
+        ],
+        "flake-parts": [
+          "unmango-ai",
+          "flake-parts"
+        ],
+        "home-manager": [
+          "unmango-ai"
+        ],
+        "nixpkgs": [
+          "unmango-ai",
+          "nixpkgs"
+        ],
+        "systems": [
+          "unmango-ai",
+          "systems"
+        ],
+        "treefmt-nix": [
+          "unmango-ai",
+          "treefmt-nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797145614,
+        "narHash": "sha256-/t5rfbq1cNf0ovlQ/WZ4jdABILqsBvhV9c7L6dvpk6g=",
+        "ref": "refs/heads/main",
+        "rev": "c5a616f1777e7e0a3a1a4b995beb9c4cd7401f01",
+        "revCount": 2,
+        "type": "git",
+        "url": "https://gitea.thecluster.io/ai/claude"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://gitea.thecluster.io/ai/claude"
       }
     },
     "crane": {
@@ -825,6 +902,46 @@
         "type": "github"
       }
     },
+    "mcp": {
+      "inputs": {
+        "ci": [
+          "unmango-ai",
+          "ci"
+        ],
+        "flake-parts": [
+          "unmango-ai",
+          "flake-parts"
+        ],
+        "home-manager": [
+          "unmango-ai"
+        ],
+        "nixpkgs": [
+          "unmango-ai",
+          "nixpkgs"
+        ],
+        "systems": [
+          "unmango-ai",
+          "systems"
+        ],
+        "treefmt-nix": [
+          "unmango-ai",
+          "treefmt-nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797145536,
+        "narHash": "sha256-TXtUT24sKduvixGuA9Vsne5Ty6qdREWhU4VObJR+NCo=",
+        "ref": "refs/heads/main",
+        "rev": "d0237d0b15c3f2254ffcac6b8b4fbeb7ba149353",
+        "revCount": 2,
+        "type": "git",
+        "url": "https://gitea.thecluster.io/ai/mcp"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://gitea.thecluster.io/ai/mcp"
+      }
+    },
     "mynix": {
       "inputs": {
         "flake-parts": [
@@ -1337,6 +1454,46 @@
         "zed": "zed"
       }
     },
+    "router": {
+      "inputs": {
+        "ci": [
+          "unmango-ai",
+          "ci"
+        ],
+        "flake-parts": [
+          "unmango-ai",
+          "flake-parts"
+        ],
+        "home-manager": [
+          "unmango-ai"
+        ],
+        "nixpkgs": [
+          "unmango-ai",
+          "nixpkgs"
+        ],
+        "systems": [
+          "unmango-ai",
+          "systems"
+        ],
+        "treefmt-nix": [
+          "unmango-ai",
+          "treefmt-nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797145583,
+        "narHash": "sha256-RHQaeMRBxeHAxwGcl7joSFOvpSzpO3kXwG2VJeTzqbw=",
+        "ref": "refs/heads/main",
+        "rev": "4d4310f6f465f9edafc484c659d0f1a6e3c3c5a6",
+        "revCount": 2,
+        "type": "git",
+        "url": "https://gitea.thecluster.io/ai/router"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://gitea.thecluster.io/ai/router"
+      }
+    },
     "rust-overlay": {
       "inputs": {
         "nixpkgs": [
@@ -1607,30 +1764,35 @@
     },
     "unmango-ai": {
       "inputs": {
+        "ai-nix": "ai-nix",
         "caveman": "caveman",
         "ci": "ci",
+        "claude": "claude",
         "flake-parts": [
           "flake-parts"
         ],
         "i-have-adhd": "i-have-adhd",
         "mattpocock-skills": "mattpocock-skills",
+        "mcp": "mcp",
         "nixpkgs": [
           "nixpkgs"
         ],
         "ponytail": "ponytail",
+        "router": "router",
         "systems": [
           "systems"
         ],
         "treefmt-nix": [
           "treefmt-nix"
-        ]
+        ],
+        "workflow": "workflow"
       },
       "locked": {
-        "lastModified": 1797140790,
-        "narHash": "sha256-eEVGdSTQ1UPPae6mD8sYebTgKUmvXrh9dXxhC14j69E=",
+        "lastModified": 1797151201,
+        "narHash": "sha256-Kq73gTAv+abffMIY0TGFbNAc+2lxfSvtwLVWEafjxAU=",
         "ref": "refs/heads/main",
-        "rev": "02333626aa5500cfc5349b67549e39195290d823",
-        "revCount": 18,
+        "rev": "b03b7bf88c55bc93911168d9393095ee7d8bfc26",
+        "revCount": 23,
         "type": "git",
         "url": "https://gitea.thecluster.io/unmango/ai"
       },
@@ -1667,6 +1829,43 @@
         "owner": "unstoppablemango",
         "repo": "ux",
         "type": "github"
+      }
+    },
+    "workflow": {
+      "inputs": {
+        "ci": [
+          "unmango-ai",
+          "ci"
+        ],
+        "flake-parts": [
+          "unmango-ai",
+          "flake-parts"
+        ],
+        "nixpkgs": [
+          "unmango-ai",
+          "nixpkgs"
+        ],
+        "systems": [
+          "unmango-ai",
+          "systems"
+        ],
+        "treefmt-nix": [
+          "unmango-ai",
+          "treefmt-nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797145647,
+        "narHash": "sha256-cj4eFc7POVbm+SJfg9gcKEUGh3QM31RiVP/CsP01Xt4=",
+        "ref": "refs/heads/main",
+        "rev": "6c6abcfcab8106a707d203ed791e7ef160cf1d27",
+        "revCount": 2,
+        "type": "git",
+        "url": "https://gitea.thecluster.io/ai/workflow"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://gitea.thecluster.io/ai/workflow"
       }
     },
     "zed": {

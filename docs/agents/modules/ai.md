@@ -2,12 +2,13 @@
 
 ## modules/ai/
 
-This config is moving to https://gitea.thecluster.io/unmango/ai, one slice at a time; the `unmango-ai` input imports its `homeModules.default` (`unmango.ai.*`) into `homeModules.dotfiles`.
+This config lives in https://gitea.thecluster.io/unmango/ai, a Distribution of Components from the Gitea `ai` org; the `unmango-ai` input imports its `homeModules.default` into `homeModules.dotfiles`.
+Each Component declares `ai.<component>.*` (`ai.claude`, `ai.mcp`, `ai.router`, ...); set those, not their `unmango.ai.*` or `dotfiles.ai.*` aliases, which warn.
 
-The agent setup (Claude Code, Copilot CLI, Crush, Cursor, OpenCode, Remote Control, the checkout root) and `global-context.md` live there under `unmango.ai.*`; their old `dotfiles.ai.*` names are aliases.
-So do the MCP integrations and language servers (aws, azure, cloudflare, figma, slack, gossamer, the `github` server and its token wrapper); `default.nix` hands them `dotfiles.github.token` and `dotfiles.gossamer.enable`.
+The agent setup (Claude Code, Copilot CLI, Crush, Cursor, OpenCode, the checkout root) and `global-context.md` live there; `unmango.ai.enable` turns it on, and Remote Control is `ai.claude.remoteControl`.
+So do the MCP integrations and language servers under `ai.mcp` (aws, azure, cloudflare, figma, slack, gossamer, the `github` server and its token wrapper); `default.nix` hands them `dotfiles.github.token` and `dotfiles.gossamer.enable`.
 So do the own Skills (moer, comment-cleanup, tdd-orchestrator) and the Source pins (mattpocock, i-have-adhd, ponytail, caveman), which are that repo's flake inputs; dotfiles pins no Source.
-So does OpenRouter (`unmango.ai.openrouter`); see [modules/openrouter/](#modulesopenrouter).
+So does OpenRouter (`ai.router`); see [modules/openrouter/](#modulesopenrouter).
 
 - `omnigent.nix` installs omnigent and runs its server and host daemon; its model provider comes from `openrouter/omnigent.nix`.
 - `t3code.nix` runs `t3 serve --lan` as a user service rather than `t3 service install`, which manages its own downloaded runtime.
@@ -23,8 +24,8 @@ The key comes from `dotfiles.ai.coderabbit.apiKeySecret`, and it has to be an ag
 
 ## modules/openrouter/
 
-OpenRouter itself (the key, the model tiers) and its Crush and opencode integrations live in unmango/ai under `unmango.ai.openrouter`; the old `dotfiles.openrouter.*` names are aliases.
-`home/` names the key's `sops.secrets` entry in `unmango.ai.openrouter.apiKeySecret`.
+OpenRouter itself (the key, the model tiers) and its Crush and opencode integrations live in ai/router under `ai.router`; the old `unmango.ai.openrouter.*` and `dotfiles.openrouter.*` names are aliases.
+`home/` names the key's `sops.secrets` entry in `ai.router.apiKeySecret`.
 What remains here are the integrations for tools dotfiles owns, each declaring `dotfiles.openrouter.<tool>.enable` (on by default) plus a model option defaulting to a tier, active only when OpenRouter and the tool are both enabled.
 
 - `omnigent.nix`: `~/.omnigent/config.yaml` is runtime-owned (omnigent generates `host.host_id` there, and `omnigent config set --global` rewrites the whole file), so an activation script yq-assigns only `providers.openrouter` and leaves every sibling key alone.

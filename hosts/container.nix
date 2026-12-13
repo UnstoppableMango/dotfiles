@@ -115,34 +115,36 @@
     k9s.enable = false;
 
     ai = {
-      # gh holds the GitHub App token the-cluster's sidecar rotates hourly.
-      github.ghAuth = true;
-
       coderabbit.enable = false;
       omnigent.enable = false;
-
-      # Default on; they need a display or toolchains the image lacks.
-      azure.enable = false;
-      chromeDevtools.enable = false;
-      csharp.enable = false;
-      fsharp.enable = false;
-      haskell.enable = false;
-      ocaml.enable = false;
-      playwright.enable = false;
-
-      # Size only: gossamer alone pulls in LLVM 18.
-      gitMcp.enable = false;
-      gossamer.enable = false;
-
-      # These sign in through a browser, which a headless session never
-      # opens. Context7 covers documentation lookups.
-      cloudflare.enable = false;
-      gitlab.enable = false;
-      pulumi.enable = false;
-
-      # Unused here, and each session starts its own uvx proxy (~160MiB).
-      aws.enable = false;
     };
+  };
+
+  ai.mcp = {
+    # gh holds the GitHub App token the-cluster's sidecar rotates hourly.
+    github.ghAuth = true;
+
+    # Default on; they need a display or toolchains the image lacks.
+    azure.enable = false;
+    chromeDevtools.enable = false;
+    csharp.enable = false;
+    fsharp.enable = false;
+    haskell.enable = false;
+    ocaml.enable = false;
+    playwright.enable = false;
+
+    # Size only: gossamer alone pulls in LLVM 18.
+    gitMcp.enable = false;
+    gossamer.enable = false;
+
+    # These sign in through a browser, which a headless session never
+    # opens. Context7 covers documentation lookups.
+    cloudflare.enable = false;
+    gitlab.enable = false;
+    pulumi.enable = false;
+
+    # Unused here, and each session starts its own uvx proxy (~160MiB).
+    aws.enable = false;
   };
 
   programs = {

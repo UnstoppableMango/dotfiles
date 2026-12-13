@@ -39,31 +39,33 @@
     vscode.enable = true;
 
     ai = {
-      # gh holds the token, from `gh auth login`.
-      github.ghAuth = true;
-      slack.enable = true;
-
       coderabbit.enable = false;
       omnigent.enable = false;
-
-      # Toolchains work does not use.
-      azure.enable = false;
-      csharp.enable = false;
-      fsharp.enable = false;
-      go.enable = false;
-      gossamer.enable = false;
-      haskell.enable = false;
-      kubernetes.enable = false;
-      ocaml.enable = false;
-      rust.enable = false;
-      terraform.enable = false;
-      containers.enable = false;
-
-      # Personal accounts that sign in through a browser.
-      cloudflare.enable = false;
-      gitlab.enable = false;
-      pulumi.enable = false;
     };
+  };
+
+  ai.mcp = {
+    # gh holds the token, from `gh auth login`.
+    github.ghAuth = true;
+    slack.enable = true;
+
+    # Toolchains work does not use.
+    azure.enable = false;
+    csharp.enable = false;
+    fsharp.enable = false;
+    go.enable = false;
+    gossamer.enable = false;
+    haskell.enable = false;
+    kubernetes.enable = false;
+    ocaml.enable = false;
+    rust.enable = false;
+    terraform.enable = false;
+    containers.enable = false;
+
+    # Personal accounts that sign in through a browser.
+    cloudflare.enable = false;
+    gitlab.enable = false;
+    pulumi.enable = false;
   };
 
   programs = {

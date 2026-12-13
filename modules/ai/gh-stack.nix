@@ -25,7 +25,7 @@ in
     };
   };
 
-  config = lib.mkIf (cfg.enable && cfg.ghStack.enable) {
+  config = lib.mkIf (config.unmango.ai.enable && cfg.ghStack.enable) {
     programs.claude-code.skills.gh-stack = ghStackSkill;
     programs.github-copilot-cli.skills.gh-stack = ghStackSkill;
 
