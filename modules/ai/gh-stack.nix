@@ -21,12 +21,13 @@ in
     enable = lib.mkOption {
       type = lib.types.bool;
       default = true;
-      description = "gh-stack skill for Claude Code and Copilot CLI: teaches the agent to manage stacked branches and pull requests with the gh-stack GitHub CLI extension.";
+      description = "gh-stack skill for Claude Code (as Plugin `gh-stack`) and Copilot CLI: teaches the agent to manage stacked branches and pull requests with the gh-stack GitHub CLI extension.";
     };
   };
 
   config = lib.mkIf (config.unmango.ai.enable && cfg.ghStack.enable) {
-    programs.claude-code.skills.gh-stack = ghStackSkill;
+    # A Plugin, so the Skill reads as `/gh-stack:gh-stack`; Home Manager writes its manifest.
+    programs.claude-code.plugins.gh-stack = ghStackSrc;
     programs.github-copilot-cli.skills.gh-stack = ghStackSkill;
 
     programs.gh = {
