@@ -54,7 +54,7 @@ in
     ++ [
       (lib.mkRenamedOptionModule
         [ "dotfiles" "ai" "omnigent" "openRouter" "apiKeySecret" ]
-        [ "unmango" "ai" "openrouter" "apiKeySecret" ]
+        [ "ai" "router" "apiKeySecret" ]
       )
     ];
 
@@ -117,7 +117,7 @@ in
     };
   };
 
-  config = lib.mkIf (cfg.enable && cfg.omnigent.enable) (
+  config = lib.mkIf (config.unmango.ai.enable && cfg.omnigent.enable) (
     lib.mkMerge [
       {
         programs.uv.tool.packages = [ "omnigent" ];

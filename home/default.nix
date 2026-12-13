@@ -36,7 +36,7 @@
     key = "openrouter_api_key";
   };
 
-  unmango.ai.openrouter.apiKeySecret = "openrouter-api-key";
+  ai.router.apiKeySecret = "openrouter-api-key";
 
   # Fine-grained PAT for the GitHub MCP server; see docs/github-token.md.
   sops.secrets."github-pat" = {

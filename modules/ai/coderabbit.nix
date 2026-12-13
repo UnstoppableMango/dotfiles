@@ -5,8 +5,7 @@
   ...
 }:
 let
-  cfg = config.dotfiles.ai;
-  coderabbit = cfg.coderabbit;
+  coderabbit = config.dotfiles.ai.coderabbit;
 
   authPath = "${config.home.homeDirectory}/.coderabbit/auth.json";
 
@@ -83,7 +82,7 @@ in
     };
   };
 
-  config = lib.mkIf (cfg.enable && coderabbit.enable) (
+  config = lib.mkIf (config.unmango.ai.enable && coderabbit.enable) (
     lib.mkMerge [
       {
         home.packages = [ coderabbit.package ];

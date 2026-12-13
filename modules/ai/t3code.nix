@@ -5,8 +5,7 @@
   ...
 }:
 let
-  cfg = config.dotfiles.ai;
-  t3 = cfg.t3code;
+  t3 = config.dotfiles.ai.t3code;
 in
 {
   options.dotfiles.ai.t3code = {
@@ -32,7 +31,7 @@ in
     };
   };
 
-  config = lib.mkIf (cfg.enable && t3.enable && pkgs.stdenv.hostPlatform.isLinux) {
+  config = lib.mkIf (config.unmango.ai.enable && t3.enable && pkgs.stdenv.hostPlatform.isLinux) {
     home.packages = [ t3.package ];
 
     systemd.user.services.t3code = {
