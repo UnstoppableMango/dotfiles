@@ -18,7 +18,7 @@ Personalization enters only as a `dotfiles.<x>.<y>` option (data), never as a li
 - A module that runs a local stdio MCP server splits `enable` (packages, LSP servers, skills) from `mcp.enable` (the server registration, default `false`), because every configured server starts with each Claude Code and Copilot CLI session.
   A project that wants one of those servers declares it in a repo-local `.mcp.json`.
   An HTTP server starts no local process and registers under `enable` alone.
-- Take data from flake inputs as an option that `hosts/common.nix` sets (`dotfiles.ssh.hosts`, `dotfiles.ai.mattpocock.src`), rather than closing over `inputs`.
+- Take data from flake inputs as an option that `hosts/common.nix` sets (`dotfiles.ssh.hosts`, `dotfiles.ai.radeonNeon.src`), rather than closing over `inputs`.
 - Software with no nixpkgs package and no upstream flake comes from the `mangopkgs` overlay (https://github.com/unmango/pkgs), taken as a `package` option default.
   There is no `pkgs/` directory here.
 
