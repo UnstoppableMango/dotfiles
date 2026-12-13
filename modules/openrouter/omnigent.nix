@@ -5,8 +5,8 @@
   ...
 }:
 let
-  cfg = config.dotfiles.openrouter;
-  inherit (cfg) omnigent;
+  openrouter = config.unmango.ai.openrouter;
+  inherit (config.dotfiles.openrouter) omnigent;
   inherit (config.dotfiles) ai;
 
   omnigentHome = "${config.home.homeDirectory}/.omnigent";
@@ -16,9 +16,9 @@ let
   entry = {
     kind = "key";
     openai = {
-      base_url = cfg.baseUrl;
+      base_url = openrouter.baseUrl;
       wire_api = "chat";
-      auth_command = "cat ${cfg.apiKeyFile}";
+      auth_command = "cat ${openrouter.apiKeyFile}";
     }
     // lib.optionalAttrs (omnigent.models != { }) { inherit (omnigent) models; };
   }
@@ -33,8 +33,8 @@ in
     enable = lib.mkOption {
       type = lib.types.bool;
       # It reads the key from a file, which `apiKeyCommand` alone does not give.
-      default = cfg.apiKeySecret != null;
-      defaultText = lib.literalExpression "config.dotfiles.openrouter.apiKeySecret != null";
+      default = openrouter.apiKeySecret != null;
+      defaultText = lib.literalExpression "config.unmango.ai.openrouter.apiKeySecret != null";
       description = ''
         Register OpenRouter under `providers.openrouter` in
         `~/.omnigent/config.yaml`. It serves the `openai` family, which the
@@ -57,9 +57,9 @@ in
     models = lib.mkOption {
       type = lib.types.attrsOf lib.types.str;
       default = {
-        default = cfg.models.default;
+        default = openrouter.models.default;
       };
-      defaultText = lib.literalExpression "{ default = config.dotfiles.openrouter.models.default; }";
+      defaultText = lib.literalExpression "{ default = config.unmango.ai.openrouter.models.default; }";
       description = ''
         Role or tier to OpenRouter model id. The `default` entry is consulted
         when an agent spec pins no model of its own.
@@ -67,7 +67,7 @@ in
     };
   };
 
-  config = lib.mkIf (cfg.enable && omnigent.enable && ai.enable && ai.omnigent.enable) {
+  config = lib.mkIf (openrouter.enable && omnigent.enable && ai.enable && ai.omnigent.enable) {
     # omnigent owns the rest of this file (`host.host_id`, `config set --global`).
     home.activation.omnigentProviders = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
       $DRY_RUN_CMD mkdir -p ${lib.escapeShellArg omnigentHome}

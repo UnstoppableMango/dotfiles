@@ -4,8 +4,8 @@
   ...
 }:
 let
-  cfg = config.dotfiles.openrouter;
-  inherit (cfg) opencommit;
+  openrouter = config.unmango.ai.openrouter;
+  inherit (config.dotfiles.openrouter) opencommit;
   inherit (config.dotfiles) git;
 in
 {
@@ -13,22 +13,22 @@ in
     enable = lib.mkOption {
       type = lib.types.bool;
       # It reads the key from a file, which `apiKeyCommand` alone does not give.
-      default = cfg.apiKeySecret != null;
-      defaultText = lib.literalExpression "config.dotfiles.openrouter.apiKeySecret != null";
+      default = openrouter.apiKeySecret != null;
+      defaultText = lib.literalExpression "config.unmango.ai.openrouter.apiKeySecret != null";
       description = "OpenRouter as opencommit's provider, with its key rendered into `~/.opencommit`.";
     };
 
     model = lib.mkOption {
       type = lib.types.str;
-      default = cfg.models.fast;
-      defaultText = lib.literalExpression "config.dotfiles.openrouter.models.fast";
+      default = openrouter.models.fast;
+      defaultText = lib.literalExpression "config.unmango.ai.openrouter.models.fast";
       description = "OpenRouter model id opencommit drafts commit messages with.";
     };
   };
 
-  config = lib.mkIf (cfg.enable && opencommit.enable && git.enable && git.openCommit.enable) {
+  config = lib.mkIf (openrouter.enable && opencommit.enable && git.enable && git.openCommit.enable) {
     dotfiles.git.openCommit = {
-      apiKeySecret = lib.mkDefault cfg.apiKeySecret;
+      apiKeySecret = lib.mkDefault openrouter.apiKeySecret;
       settings = {
         OCO_AI_PROVIDER = lib.mkDefault "openrouter";
         OCO_MODEL = lib.mkDefault opencommit.model;

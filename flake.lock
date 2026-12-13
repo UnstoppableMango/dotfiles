@@ -1176,9 +1176,9 @@
       },
       "original": {
         "owner": "DietrichGebert",
+        "ref": "v5.3.3",
         "repo": "ponytail",
-        "type": "github",
-        "ref": "v5.3.3"
+        "type": "github"
       }
     },
     "pulumi2nix": {
@@ -1592,11 +1592,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797120405,
-        "narHash": "sha256-TD8DScL3sKpuJO9eE9cQP00XyHUppqoWVjtKdLpFDZQ=",
+        "lastModified": 1797122370,
+        "narHash": "sha256-WgL5aFw6gifZ6P2FXcMzQ7lwgxsBFvcN9NqI+GgAO/c=",
         "ref": "refs/heads/main",
-        "rev": "de0218f6499c6ccd4a18e47d6b90221def35b299",
-        "revCount": 11,
+        "rev": "c2c3d3a4f807301bc12473ed20aa5161ceb471d1",
+        "revCount": 13,
         "type": "git",
         "url": "https://gitea.thecluster.io/unmango/ai"
       },

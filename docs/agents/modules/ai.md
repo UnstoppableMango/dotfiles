@@ -7,6 +7,7 @@ This config is moving to https://gitea.thecluster.io/unmango/ai, one slice at a 
 The agent setup (Claude Code, Copilot CLI, Crush, Cursor, OpenCode, Remote Control, the checkout root) and `global-context.md` live there under `unmango.ai.*`; their old `dotfiles.ai.*` names are aliases.
 So do the MCP integrations and language servers (aws, azure, cloudflare, figma, slack, gossamer, the `github` server and its token wrapper); `default.nix` hands them `dotfiles.github.token` and `dotfiles.gossamer.enable`.
 So do the own Skills (moer, comment-cleanup, tdd-orchestrator) and the Source pins (mattpocock, i-have-adhd, ponytail, caveman), which are that repo's flake inputs; dotfiles pins no Source.
+So does OpenRouter (`unmango.ai.openrouter`); see [modules/openrouter/](#modulesopenrouter).
 
 - `omnigent.nix` installs omnigent and runs its server and host daemon; its model provider comes from `openrouter/omnigent.nix`.
 - `t3code.nix` runs `t3 serve --lan` as a user service rather than `t3 service install`, which manages its own downloaded runtime.
@@ -22,19 +23,12 @@ The key comes from `dotfiles.ai.coderabbit.apiKeySecret`, and it has to be an ag
 
 ## modules/openrouter/
 
-OpenRouter is the one provider for every paid model outside Claude Code.
-Claude Code stays on the Claude subscription, since Remote Control refuses an `ANTHROPIC_BASE_URL` other than api.anthropic.com.
-
-`dotfiles.openrouter` turns on when `dotfiles.openrouter.apiKeySecret` names a `sops.secrets` entry, which only `home/` does.
-An identity without sops sets `dotfiles.openrouter.apiKeyCommand` instead (an `op read`, say), which only Crush can use, since every other integration reads the key from a file.
-`default.nix` holds the key and two model tiers (`models.default`, `models.fast`), and exposes read-only `baseUrl`, `apiKeyFile`, and `apiKeyPlaceholder`.
-Each tool gets one file declaring `dotfiles.openrouter.<tool>.enable` (on by default) plus a model option defaulting to a tier, active only when OpenRouter and the tool are both enabled.
-Adding a tool means adding a file and listing it in `default.nix`'s `imports`.
+OpenRouter itself (the key, the model tiers) and its Crush and opencode integrations live in unmango/ai under `unmango.ai.openrouter`; the old `dotfiles.openrouter.*` names are aliases.
+`home/` names the key's `sops.secrets` entry in `unmango.ai.openrouter.apiKeySecret`.
+What remains here are the integrations for tools dotfiles owns, each declaring `dotfiles.openrouter.<tool>.enable` (on by default) plus a model option defaulting to a tier, active only when OpenRouter and the tool are both enabled.
 
 - `omnigent.nix`: `~/.omnigent/config.yaml` is runtime-owned (omnigent generates `host.host_id` there, and `omnigent config set --global` rewrites the whole file), so an activation script yq-assigns only `providers.openrouter` and leaves every sibling key alone.
   Its `auth_command` reads the key file, since the systemd user unit never sees a login shell.
-- `crush.nix`: adds `provider add openrouter --api-key "$(cat ...)"` to the crushrc and fills the large and small model slots from the two tiers.
-- `opencode.nix`: passes the key as `{file:...}`, which opencode resolves when it loads its config.
 - `opencommit.nix`: sets `dotfiles.git.openCommit`'s key, provider, and model at `mkDefault`, and raises `OCO_TOKENS_MAX_INPUT` to 128000 (see [git](git.md#opencommit)).
 - `zed.nix`: wraps `zeditor` to export `OPENROUTER_API_KEY` at launch, because Zed has no file route for the key.
   On macOS, launching Zed.app from Finder bypasses the wrapper.
