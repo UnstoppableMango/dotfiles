@@ -54,7 +54,7 @@ in
     ++ [
       (lib.mkRenamedOptionModule
         [ "dotfiles" "ai" "omnigent" "openRouter" "apiKeySecret" ]
-        [ "dotfiles" "openrouter" "apiKeySecret" ]
+        [ "unmango" "ai" "openrouter" "apiKeySecret" ]
       )
     ];
 

@@ -5,8 +5,8 @@
   ...
 }:
 let
-  cfg = config.dotfiles.openrouter;
-  inherit (cfg) zed;
+  cfg = config.unmango.ai.openrouter;
+  inherit (config.dotfiles.openrouter) zed;
   pkg = pkgs.zed-editor;
 
   # Zed has no file route for the key, only its keychain or OPENROUTER_API_KEY.
@@ -31,7 +31,7 @@ in
       type = lib.types.bool;
       # It reads the key from a file, which `apiKeyCommand` alone does not give.
       default = cfg.apiKeySecret != null;
-      defaultText = lib.literalExpression "config.dotfiles.openrouter.apiKeySecret != null";
+      defaultText = lib.literalExpression "config.unmango.ai.openrouter.apiKeySecret != null";
       description = ''
         OpenRouter as the Zed agent's model provider. The key reaches Zed
         through a wrapper around `zeditor`; on macOS, launching Zed.app from
@@ -42,7 +42,7 @@ in
     model = lib.mkOption {
       type = lib.types.str;
       default = cfg.models.default;
-      defaultText = lib.literalExpression "config.dotfiles.openrouter.models.default";
+      defaultText = lib.literalExpression "config.unmango.ai.openrouter.models.default";
       description = "OpenRouter model id the Zed agent defaults to.";
     };
   };

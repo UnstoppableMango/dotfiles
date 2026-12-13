@@ -5,8 +5,8 @@
   ...
 }:
 let
-  cfg = config.dotfiles.openrouter;
-  inherit (cfg) omnigent;
+  cfg = config.unmango.ai.openrouter;
+  inherit (config.dotfiles.openrouter) omnigent;
   inherit (config.dotfiles) ai;
 
   omnigentHome = "${config.home.homeDirectory}/.omnigent";
@@ -34,7 +34,7 @@ in
       type = lib.types.bool;
       # It reads the key from a file, which `apiKeyCommand` alone does not give.
       default = cfg.apiKeySecret != null;
-      defaultText = lib.literalExpression "config.dotfiles.openrouter.apiKeySecret != null";
+      defaultText = lib.literalExpression "config.unmango.ai.openrouter.apiKeySecret != null";
       description = ''
         Register OpenRouter under `providers.openrouter` in
         `~/.omnigent/config.yaml`. It serves the `openai` family, which the
@@ -59,7 +59,7 @@ in
       default = {
         default = cfg.models.default;
       };
-      defaultText = lib.literalExpression "{ default = config.dotfiles.openrouter.models.default; }";
+      defaultText = lib.literalExpression "{ default = config.unmango.ai.openrouter.models.default; }";
       description = ''
         Role or tier to OpenRouter model id. The `default` entry is consulted
         when an agent spec pins no model of its own.
