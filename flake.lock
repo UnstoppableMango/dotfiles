@@ -1592,10 +1592,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1797120124,
+        "lastModified": 1797120405,
         "narHash": "sha256-TD8DScL3sKpuJO9eE9cQP00XyHUppqoWVjtKdLpFDZQ=",
-        "ref": "refs/heads/claude/move-skills",
-        "rev": "4e43a022ece0e39332b8e3c5c1cc7927da424002",
+        "ref": "refs/heads/main",
+        "rev": "de0218f6499c6ccd4a18e47d6b90221def35b299",
         "revCount": 11,
         "type": "git",
         "url": "https://gitea.thecluster.io/unmango/ai"
