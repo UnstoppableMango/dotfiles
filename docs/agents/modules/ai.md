@@ -7,7 +7,7 @@ Each Component declares `ai.<component>.*` (`ai.claude`, `ai.mcp`, `ai.router`, 
 
 The agent setup (Claude Code, Copilot CLI, Crush, Cursor, OpenCode) and `global-context.md` live there under `unmango.ai.*`, which `unmango.ai.enable` turns on; Remote Control is `ai.claude.remoteControl` and the checkout root `ai.workflow.checkoutRoot`.
 So do the MCP integrations and language servers under `ai.mcp` (aws, azure, cloudflare, figma, slack, gossamer, the `github` server and its token wrapper); `default.nix` hands them `dotfiles.github.token` and `dotfiles.gossamer.enable`.
-So do the own Skills (moer, comment-cleanup, tdd-orchestrator) and the Source pins (mattpocock, i-have-adhd, ponytail, caveman), which are that repo's flake inputs; dotfiles pins no Source.
+So do the Skills, the Vendored Skills (moer, comment-cleanup, tdd-orchestrator, off unless enabled) and the Source pins (mattpocock, i-have-adhd, ponytail, caveman), which are that repo's flake inputs; dotfiles pins no Source.
 So does OpenRouter (`ai.router`); see [modules/openrouter/](#modulesopenrouter).
 
 - `omnigent.nix` installs omnigent and runs its server and host daemon; its model provider comes from `openrouter/omnigent.nix`.
