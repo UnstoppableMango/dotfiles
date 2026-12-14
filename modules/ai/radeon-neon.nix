@@ -30,6 +30,9 @@ in
   };
 
   config = lib.mkIf (config.unmango.ai.enable && cfg.radeonNeon.enable) {
-    programs.claude-code.plugins.radeon-neon = "${cfg.radeonNeon.src}/plugins/radeon-neon";
+    # Not programs.claude-code.plugins: it links each entry separately, so the
+    # hooks module resolves outside the plugin folder and the loader refuses it.
+    home.file."${config.programs.claude-code.configDir}/skills/radeon-neon".source =
+      "${cfg.radeonNeon.src}/plugins/radeon-neon";
   };
 }
