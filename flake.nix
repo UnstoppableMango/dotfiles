@@ -179,6 +179,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    zen-browser = {
+      url = "github:0xc000022070/zen-browser-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
+    };
+
     unmango-ai = {
       url = "git+https://gitea.thecluster.io/unmango/ai";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -214,6 +220,7 @@
             nix2git.homeModules.nix2git
             tdl.homeModules.tdl
             unmango-ai.homeModules.default
+            zen-browser.homeModules.default
             ./modules
           ];
         };

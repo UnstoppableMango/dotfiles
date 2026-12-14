@@ -35,6 +35,7 @@ The `homeup` command: a `home-manager switch` from a local checkout that works f
 - `bizhawk/`: BizHawk, launched as `emuhawk`, from `mangopkgs`, since nixpkgs has no package and upstream's Nix expression is no flake.
   Upstream publishes an x86_64-linux build only.
 - `brave/`: Brave.
+- `zen/`: Zen Browser, through the `zen-browser` flake's Home Manager module (`programs.zen-browser`).
 - `signal/`: the desktop app (`dotfiles.signal.desktop`) and `signal-cli` (`dotfiles.signal.cli`), each on by default under `dotfiles.signal.enable`.
   A headless host that wants the CLI alone sets `dotfiles.signal.desktop = false`.
 
