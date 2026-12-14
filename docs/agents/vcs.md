@@ -15,6 +15,9 @@ Each Operation below is the command that performs it here.
 
 ## Stacking
 
+Where `forge.md`'s Stacking names one of these Operations, the Forge's native command replaces the one here.
+
 - **Branch on a parent**: `git fetch origin`, then `git switch -c <branch> origin/<parent branch>`.
 - **Parent merged**: the parent's PR merged (Read a PR on the Forge) and its last head commit is still on the branch but not on the default branch: after `git fetch origin`, `git merge-base --is-ancestor <parent head> origin/<branch>` succeeds and `git merge-base --is-ancestor <parent head> origin/main` fails.
-- **Restack**: after the parent's PR squash-merges, `git fetch origin`, then `git rebase --onto origin/main <parent head> <branch>`, where `<parent head>` is the parent PR's last head commit (Read a PR on the Forge). Then Push, which here forces with lease.
+- **Restack**: after the parent's PR squash-merges, `git fetch origin`, then `git rebase --onto origin/main <parent head> <branch>`, where `<parent head>` is the parent PR's last head commit (Read a PR on the Forge). Then Push, which here forces with lease,.
+  Then, for each branch stacked on this one, `git rebase --onto <branch> <old head> <child>`, where `<old head>` is this branch's head before the Restack, and Push it, so a deeper Stack stays on its parent.

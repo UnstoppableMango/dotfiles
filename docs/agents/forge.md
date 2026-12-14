@@ -12,9 +12,12 @@ Each Operation below is the command that performs it here; Push is the VCS's, in
 
 ## Stacking
 
-GitHub retargets a child PR to its parent's base when the parent's branch is deleted on merge.
+Stacks go through GitHub's native `gh stack` extension (`gh extension install github/gh-stack`); its agent Skill installs with `gh skill install github/gh-stack`.
+These commands replace `vcs.md`'s for the same Operations.
 
-- **Open a stacked PR**: Open a PR with `--base <parent branch>`.
+- **Branch on a parent**: `gh stack checkout <parent PR>`, or `gh stack init --base main <parent branch>` when the parent isn't in a stack yet, then `gh stack add <branch>`.
+- **Open a stacked PR**: `gh stack submit`, which pushes every branch in the stack and opens or updates their PRs.
+- **Restack**: `gh stack sync`, which fetches, rebases the stack past merged PRs and pushes; on a conflict, `gh stack rebase`, resolve, then `gh stack rebase --continue`.
 - **Retarget a PR**: `gh pr edit <number> --base main`, when the parent merged but its branch remains.
 
 ## Tooling
