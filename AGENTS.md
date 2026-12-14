@@ -46,3 +46,30 @@ See [docs/agents/graphify.md](docs/agents/graphify.md) for the other commands an
 - [The container image (`generic@container`)](docs/agents/container.md)
 - Module notes: [ai and openrouter](docs/agents/modules/ai.md), [git](docs/agents/modules/git.md), [ssh, gpg, sops, yubikey, github token](docs/agents/modules/security.md), [desktop](docs/agents/modules/desktop.md), [toolchains](docs/agents/modules/toolchains.md), [shell, editors, and apps](docs/agents/modules/apps.md)
 - Runbooks: [github-token](docs/github-token.md), [yubikey](docs/yubikey.md), [i3](docs/i3.md), [hyprland](docs/hyprland.md)
+
+## Agent skills
+
+### VCS
+
+git, remote `origin`, default branch `main`.
+See `docs/agents/vcs.md`.
+
+### Forge
+
+GitHub at `github.com/UnstoppableMango/dotfiles`, through the `gh` CLI.
+See `docs/agents/forge.md`.
+
+### Issue tracker
+
+Issues are tracked in this repo's GitHub issues at `github.com/UnstoppableMango/dotfiles`, through the `gh` CLI.
+See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five default triage labels, each named after its role: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`.
+See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: one `CONTEXT.md` and `docs/adr/` at the repo root.
+See `docs/agents/domain.md`.
