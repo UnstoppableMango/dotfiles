@@ -39,7 +39,7 @@ Hades is also a NixOS machine, so its system half comes from the [nixos](https:/
 `modules/` is flat: one directory per piece of software, each with a `default.nix`, imported by existing rather than by being listed.
 
 - `ai/` - Claude Code, GitHub Copilot CLI, Cursor CLI, and the per-service MCP toggles
-- `brave/`, `obsidian/` - browser and notes
+- `brave/`, `zen/`, `obsidian/` - browsers and notes
 - `vscode/`, `neovim/` (nixvim), `zed/`, `helix/`, `emacs/` - editors
 - `kitty/`, `ghostty/` - terminals
 - `zsh/` - Powerlevel10k plus oh-my-zsh (`dotfiles.zsh.ohMyZsh.enable`) or prezto (`dotfiles.zsh.prezto.enable`)
