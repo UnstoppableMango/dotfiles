@@ -111,6 +111,7 @@
     ux = {
       url = "github:unstoppablemango/ux";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.tdl.follows = "tdl";
       inputs.flake-parts.follows = "flake-parts";
       inputs.systems.follows = "systems";
       inputs.treefmt-nix.follows = "treefmt-nix";
@@ -127,6 +128,7 @@
       inputs.flake-parts.follows = "flake-parts";
       inputs.systems.follows = "systems";
       inputs.gomod2nix.follows = "gomod2nix";
+      inputs.nix2container.follows = "nix2container";
       inputs.treefmt-nix.follows = "treefmt-nix";
     };
 
@@ -163,6 +165,7 @@
       inputs.systems.follows = "systems";
       inputs.treefmt-nix.follows = "treefmt-nix";
       inputs.home-manager.follows = "home-manager";
+      inputs.mangopkgs.follows = "mangopkgs";
     };
 
     slip = {
