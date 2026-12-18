@@ -5,7 +5,6 @@
     ./coderabbit.nix
     ./gh-stack.nix
     ./omnigent.nix
-    ./radeon-neon.nix
     ./t3code.nix
   ];
 
