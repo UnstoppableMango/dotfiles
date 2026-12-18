@@ -589,28 +589,6 @@
         "type": "github"
       }
     },
-    "flake-utils_2": {
-      "inputs": {
-        "systems": [
-          "tdl",
-          "mangopkgs",
-          "systems"
-        ]
-      },
-      "locked": {
-        "lastModified": 1731533236,
-        "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
-        "owner": "numtide",
-        "repo": "flake-utils",
-        "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "numtide",
-        "repo": "flake-utils",
-        "type": "github"
-      }
-    },
     "fromYaml": {
       "flake": false,
       "locked": {
@@ -665,30 +643,6 @@
       },
       "original": {
         "owner": "nix-community",
-        "repo": "gomod2nix",
-        "type": "github"
-      }
-    },
-    "gomod2nix_2": {
-      "inputs": {
-        "flake-utils": "flake-utils_2",
-        "nixpkgs": [
-          "tdl",
-          "mangopkgs",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1784479106,
-        "narHash": "sha256-OP+S5rHgQVyDh/8AOezPrqMe6lG96jOqZT0T8KTLmcI=",
-        "owner": "UnstoppableMango",
-        "repo": "gomod2nix",
-        "rev": "303171def446cc5e6584fbc2ef579ac0c63e8d44",
-        "type": "github"
-      },
-      "original": {
-        "owner": "UnstoppableMango",
-        "ref": "main",
         "repo": "gomod2nix",
         "type": "github"
       }
@@ -870,7 +824,9 @@
         "gomod2nix": [
           "gomod2nix"
         ],
-        "nix2container": "nix2container",
+        "nix2container": [
+          "nix2container"
+        ],
         "nixpkgs": [
           "nixpkgs"
         ],
@@ -887,41 +843,6 @@
         "owner": "unmango",
         "repo": "pkgs",
         "rev": "91ec92d70116e1f479c8918c33bc6b16dc5ebc20",
-        "type": "github"
-      },
-      "original": {
-        "owner": "unmango",
-        "repo": "pkgs",
-        "type": "github"
-      }
-    },
-    "mangopkgs_2": {
-      "inputs": {
-        "flake-parts": [
-          "tdl",
-          "flake-parts"
-        ],
-        "gomod2nix": "gomod2nix_2",
-        "nix2container": "nix2container_3",
-        "nixpkgs": [
-          "tdl",
-          "nixpkgs"
-        ],
-        "systems": [
-          "tdl",
-          "systems"
-        ],
-        "treefmt-nix": [
-          "tdl",
-          "treefmt-nix"
-        ]
-      },
-      "locked": {
-        "lastModified": 1794063093,
-        "narHash": "sha256-caPXa3xKtiKBezgb5J9KjQqCpoRk6h2KzUQhFIkytLk=",
-        "owner": "unmango",
-        "repo": "pkgs",
-        "rev": "96e69dc901abd76b86fcffdeb40c0c485299c11e",
         "type": "github"
       },
       "original": {
@@ -1149,27 +1070,6 @@
     "nix2container": {
       "inputs": {
         "nixpkgs": [
-          "mangopkgs",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1790918497,
-        "narHash": "sha256-tHQzYcg3iAVhUE5dtRL5KweJXbcZ7UEQG/XFGsHtQsI=",
-        "owner": "nlewo",
-        "repo": "nix2container",
-        "rev": "4e83e6724dcb9eb1b3e855426fa4c8cd19f5ce5a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nlewo",
-        "repo": "nix2container",
-        "type": "github"
-      }
-    },
-    "nix2container_2": {
-      "inputs": {
-        "nixpkgs": [
           "nixpkgs"
         ]
       },
@@ -1179,28 +1079,6 @@
         "owner": "nlewo",
         "repo": "nix2container",
         "rev": "42d1df94f001a9416ef08be7b305144074aca9d2",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nlewo",
-        "repo": "nix2container",
-        "type": "github"
-      }
-    },
-    "nix2container_3": {
-      "inputs": {
-        "nixpkgs": [
-          "tdl",
-          "mangopkgs",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1790918497,
-        "narHash": "sha256-tHQzYcg3iAVhUE5dtRL5KweJXbcZ7UEQG/XFGsHtQsI=",
-        "owner": "nlewo",
-        "repo": "nix2container",
-        "rev": "4e83e6724dcb9eb1b3e855426fa4c8cd19f5ce5a",
         "type": "github"
       },
       "original": {
@@ -1526,7 +1404,7 @@
         "nix-direnv": "nix-direnv",
         "nix-init": "nix-init",
         "nix-vscode-extensions": "nix-vscode-extensions",
-        "nix2container": "nix2container_2",
+        "nix2container": "nix2container",
         "nix2git": "nix2git",
         "nixd": "nixd",
         "nixpkgs": "nixpkgs_2",
@@ -1774,7 +1652,9 @@
           "home-manager"
         ],
         "mangonix": "mangonix",
-        "mangopkgs": "mangopkgs_2",
+        "mangopkgs": [
+          "mangopkgs"
+        ],
         "nixpkgs": [
           "nixpkgs"
         ],
@@ -1791,22 +1671,6 @@
         "owner": "UnstoppableMango",
         "repo": "tdl",
         "rev": "b213a9188364e74f77a52f383b3145fa96d50e0a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "UnstoppableMango",
-        "repo": "tdl",
-        "type": "github"
-      }
-    },
-    "tdl_2": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1792299741,
-        "narHash": "sha256-NYlQvZLaVwj5nnumKcKF7JHr3Z2QFAJMLJMZxDFYwdc=",
-        "owner": "UnstoppableMango",
-        "repo": "tdl",
-        "rev": "3d64b51ed051982fae1102c9655c77b51a9ce181",
         "type": "github"
       },
       "original": {
@@ -1948,7 +1812,9 @@
         "systems": [
           "systems"
         ],
-        "tdl": "tdl_2",
+        "tdl": [
+          "tdl"
+        ],
         "treefmt-nix": [
           "treefmt-nix"
         ]
