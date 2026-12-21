@@ -23,6 +23,14 @@
   # `!include` skips a missing file, where a bare `include` would fail.
   nix.extraOptions = "!include ${config.xdg.configHome}/nix/nix.conf.local";
 
+  dotfiles.radeon-neon =
+    let
+      inherit (inputs.unmango-ai.inputs) claude;
+    in
+    {
+      inherit (claude.lib.radeon-neon) palette;
+      backdrop = claude.packages.${pkgs.stdenv.hostPlatform.system}.radeon-neon-scene;
+    };
   dotfiles.ssh.hosts = inputs.hosts.lib.addresses;
   # Public DNS points at Cloudflare's proxy, which does not carry port 22.
   programs.ssh.settings."gitea.thecluster.io".HostName = "gitea.thecluster.lan";

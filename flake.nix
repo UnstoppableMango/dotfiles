@@ -202,6 +202,25 @@
     inputs@{ flake-parts, self, ... }:
     let
       overlay = import ./overlay.nix { inherit inputs; };
+
+      homeFor =
+        system: host:
+        inputs.home-manager.lib.homeManagerConfiguration {
+          pkgs = inputs.nixpkgs.legacyPackages.${system};
+          extraSpecialArgs = { inherit self; };
+          modules =
+            (with inputs; [
+              stylix.homeModules.stylix
+              nixvim.homeModules.nixvim
+              sops-nix.homeManagerModules.sops
+              direnv-instant.homeModules.direnv-instant
+              self.homeModules.dotfiles
+            ])
+            ++ [
+              (import ./hosts/common.nix { inherit inputs; })
+              host
+            ];
+        };
     in
     flake-parts.lib.mkFlake { inherit inputs; } {
       systems = import inputs.systems;
@@ -233,37 +252,16 @@
           ./modules/neovim/nixvim-gossamer.nix
         ];
 
-        homeConfigurations =
-          let
-            homeFor =
-              system: host:
-              inputs.home-manager.lib.homeManagerConfiguration {
-                pkgs = inputs.nixpkgs.legacyPackages.${system};
-                extraSpecialArgs = { inherit self; };
-                modules =
-                  (with inputs; [
-                    stylix.homeModules.stylix
-                    nixvim.homeModules.nixvim
-                    sops-nix.homeManagerModules.sops
-                    direnv-instant.homeModules.direnv-instant
-                    self.homeModules.dotfiles
-                  ])
-                  ++ [
-                    (import ./hosts/common.nix { inherit inputs; })
-                    host
-                  ];
-              };
-          in
-          {
-            "erik@darter" = homeFor "x86_64-linux" ./hosts/darter.nix;
-            "erik@hades" = homeFor "x86_64-linux" ./hosts/hades.nix;
-            "erik@server" = homeFor "x86_64-linux" ./hosts/server.nix;
-            "erik@theia" = homeFor "x86_64-linux" ./hosts/theia.nix;
-            "tz@hades" = homeFor "x86_64-linux" ./hosts/tz-hades.nix;
-            "generic@x86_64-linux" = homeFor "x86_64-linux" ./hosts/generic-linux.nix;
-            "generic@aarch64-darwin" = homeFor "aarch64-darwin" ./hosts/generic.nix;
-            "generic@container" = homeFor "x86_64-linux" ./hosts/container.nix;
-          };
+        homeConfigurations = {
+          "erik@darter" = homeFor "x86_64-linux" ./hosts/darter.nix;
+          "erik@hades" = homeFor "x86_64-linux" ./hosts/hades.nix;
+          "erik@server" = homeFor "x86_64-linux" ./hosts/server.nix;
+          "erik@theia" = homeFor "x86_64-linux" ./hosts/theia.nix;
+          "tz@hades" = homeFor "x86_64-linux" ./hosts/tz-hades.nix;
+          "generic@x86_64-linux" = homeFor "x86_64-linux" ./hosts/generic-linux.nix;
+          "generic@aarch64-darwin" = homeFor "aarch64-darwin" ./hosts/generic.nix;
+          "generic@container" = homeFor "x86_64-linux" ./hosts/container.nix;
+        };
       };
 
       perSystem =
@@ -298,6 +296,7 @@
           checks = lib.optionalAttrs (system == "x86_64-linux") {
             home-erik-darter = self.homeConfigurations."erik@darter".activationPackage;
             home-generic-x86_64-linux = self.homeConfigurations."generic@x86_64-linux".activationPackage;
+            radeon-neon = import ./checks/radeon-neon.nix { inherit homeFor lib pkgs; };
           };
 
           devShells.default = pkgs.mkShellNoCC {

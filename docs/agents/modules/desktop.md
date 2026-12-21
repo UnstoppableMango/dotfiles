@@ -36,6 +36,15 @@ A Hyprland session beside GNOME and i3: waybar, hyprlauncher, dunst, hyprshot, h
   The emoji font comes from the profile even where the distro ships one, because an app in a `buildFHSEnv` sandbox (Claude Desktop) sees the host's `/etc/fonts` but the sandbox's `/usr`, so only fonts Home Manager registers remain.
 - `kitty/` and `ghostty/` are the terminals.
 
+## radeon-neon/
+
+The radeon-neon Theme (terms in `CONTEXT.md`), applied to each Target whose own module is enabled; it never enables an app.
+
+- The Palette and the Backdrop's SVG come from the radeon-neon Mod in https://gitea.thecluster.io/ai/claude, through `unmango-ai`, and `hosts/common.nix` sets both options.
+- The Brave Target is two unpacked extensions loaded with `--load-extension`: a theme for the frame, tabs, toolbar and omnibox, and a static page that replaces the new-tab page.
+  Brave's own new-tab page ignores a theme's background image, and Chrome's manifest rules don't let a theme override the page.
+- `checks/radeon-neon.nix` compares the Target's output with the Palette.
+
 ## launch-services/
 
 macOS-only; `generic@aarch64-darwin` is the only configuration that builds it.
