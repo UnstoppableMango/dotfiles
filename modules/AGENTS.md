@@ -35,6 +35,6 @@ Per-module mechanics and the reasons behind them:
 - [ai and openrouter](../docs/agents/modules/ai.md)
 - [git](../docs/agents/modules/git.md)
 - [ssh, gnupg, onepassword, sops, yubikey, github token](../docs/agents/modules/security.md)
-- [gnome, i3, hyprland, stylix, radeon-neon, fonts, terminals, launch-services](../docs/agents/modules/desktop.md)
+- [gnome, i3, hyprland, stylix, themes, fonts, terminals, launch-services](../docs/agents/modules/desktop.md)
 - [containers, kubernetes, languages](../docs/agents/modules/toolchains.md)
 - [zsh, editors, home-manager, and apps](../docs/agents/modules/apps.md)

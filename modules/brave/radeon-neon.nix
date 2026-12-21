@@ -1,13 +1,12 @@
 {
+  config,
   lib,
-  linkFarm,
-  writeText,
-  writers,
-  palette,
-  backdrop,
+  pkgs,
+  ...
 }:
 let
-  inherit (palette) gray roles;
+  cfg = config.dotfiles.themes.radeon-neon;
+  inherit (cfg.palette) gray roles;
 
   rgb =
     hex:
@@ -17,7 +16,7 @@ let
       5
     ];
 
-  themeManifest = writers.writeJSON "manifest.json" {
+  themeManifest = pkgs.writers.writeJSON "manifest.json" {
     manifest_version = 3;
     name = "radeon-neon";
     version = "1.0";
@@ -38,24 +37,39 @@ let
     };
   };
 
-  newTabManifest = writers.writeJSON "manifest.json" {
+  newTabManifest = pkgs.writers.writeJSON "manifest.json" {
     manifest_version = 3;
     name = "radeon-neon new tab";
     version = "1.0";
     chrome_url_overrides.newtab = "newtab.html";
   };
 
-  newTabPage = writeText "newtab.html" ''
+  newTabPage = pkgs.writeText "newtab.html" ''
     <!doctype html>
     <title>New Tab</title>
     <style>
       html { height: 100%; background: ${gray.surface-0} url(backdrop.png) center / cover; }
     </style>
   '';
+
+  backdrop = pkgs.runCommand "radeon-neon-backdrop.png" { nativeBuildInputs = [ pkgs.resvg ]; } ''
+    resvg ${cfg.backdrop} $out
+  '';
+
+  extensions = pkgs.linkFarm "radeon-neon-brave" {
+    "theme/manifest.json" = themeManifest;
+    "new-tab/manifest.json" = newTabManifest;
+    "new-tab/newtab.html" = newTabPage;
+    "new-tab/backdrop.png" = backdrop;
+  };
 in
-linkFarm "radeon-neon-brave" {
-  "theme/manifest.json" = themeManifest;
-  "new-tab/manifest.json" = newTabManifest;
-  "new-tab/newtab.html" = newTabPage;
-  "new-tab/backdrop.png" = backdrop;
+{
+  options.dotfiles.brave.themes.radeon-neon.enable =
+    lib.mkEnableOption "the radeon-neon Theme in Brave";
+
+  config = lib.mkIf config.dotfiles.brave.themes.radeon-neon.enable {
+    programs.brave.commandLineArgs = [
+      "--load-extension=${extensions}/theme,${extensions}/new-tab"
+    ];
+  };
 }

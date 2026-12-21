@@ -1,17 +1,17 @@
 # Graph Report - dotfiles  (2026-12-21)
 
 ## Corpus Check
-- 135 files · ~32,901 words
+- 135 files · ~32,890 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 6 file(s) not represented in the graph (top: (none) 4, .lock 1, .zsh 1)
 
 ## Summary
-- 602 nodes · 797 edges · 60 communities (41 shown, 19 thin omitted)
+- 602 nodes · 799 edges · 59 communities (40 shown, 19 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `b66a9c9a`
+- Built from commit: `e2c8c559`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -32,7 +32,6 @@
 - json.schemaDownload.trustedDomains
 - creation_rules
 - Domain Docs
-- i3/default.nix
 - VCS: git
 - dotfiles
 - triage-labels.md
@@ -49,7 +48,7 @@
 - home/default.nix
 - slip/default.nix
 - formatting
-- hyprland/default.nix
+- i3/default.nix
 - signal/default.nix
 - Architecture
 - [csharp]
@@ -88,11 +87,11 @@
 ## Import Cycles
 - None detected.
 
-## Communities (60 total, 19 thin omitted)
+## Communities (59 total, 19 thin omitted)
 
 ### Community 0 - "git/opencommit.nix"
-Cohesion: 0.08
-Nodes (25): renderValue, signerLine, dotfiles.git.enable, dotfiles.git.gitkraken.package, dotfiles.git.localConfig, dotfiles.git.oauth.hosts, dotfiles.git.oauth.package, dotfiles.git.openCommit.apiKeySecret (+17 more)
+Cohesion: 0.07
+Nodes (23): renderValue, signerLine, dotfiles.git.localConfig, dotfiles.git.oauth.hosts, dotfiles.git.oauth.package, dotfiles.git.openCommit.apiKeySecret, dotfiles.git.openCommit.enable, dotfiles.git.openCommit.mode (+15 more)
 
 ### Community 1 - "hades.settings.json"
 Cohesion: 0.05
@@ -111,12 +110,12 @@ Cohesion: 0.50
 Nodes (4): Files, home/, Rules, Secrets
 
 ### Community 5 - "ssh/default.nix"
-Cohesion: 0.17
+Cohesion: 0.16
 Nodes (9): rgb, dotfiles.brave.themes.radeon-neon.enable, dotfiles.ssh.certAuthorities, dotfiles.ssh.hostKeyAliasDomain, dotfiles.ssh.hosts, dotfiles.ssh.identityFiles, dotfiles.ssh.primaryIdentityFile, dotfiles.themes.radeon-neon.backdrop (+1 more)
 
 ### Community 6 - "rosequartz/default.nix"
-Cohesion: 0.12
-Nodes (13): dotfiles.k9s.enable, dotfiles.kubernetes.rosequartz.admin.certFile, dotfiles.kubernetes.rosequartz.admin.keyFile, dotfiles.kubernetes.rosequartz.caFile, dotfiles.kubernetes.rosequartz.clusterName, dotfiles.kubernetes.rosequartz.currentContext, dotfiles.kubernetes.rosequartz.mode, dotfiles.kubernetes.rosequartz.oidc.clientId (+5 more)
+Cohesion: 0.17
+Nodes (11): dotfiles.kubernetes.rosequartz.admin.certFile, dotfiles.kubernetes.rosequartz.admin.keyFile, dotfiles.kubernetes.rosequartz.caFile, dotfiles.kubernetes.rosequartz.clusterName, dotfiles.kubernetes.rosequartz.currentContext, dotfiles.kubernetes.rosequartz.mode, dotfiles.kubernetes.rosequartz.oidc.clientId, dotfiles.kubernetes.rosequartz.oidc.extraScopes (+3 more)
 
 ### Community 7 - "palette"
 Cohesion: 0.09
@@ -124,7 +123,7 @@ Nodes (21): author, name, palette, base00, base01, base02, base03, base04 (+13 m
 
 ### Community 8 - "hosts/hades.nix"
 Cohesion: 0.05
-Nodes (52): outputs, isModule, downloadedAs, dotfiles.ai.claudeDesktop.enable, dotfiles.ai.coderabbit.enable, dotfiles.ai.omnigent.enable, dotfiles.bizhawk.enable, dotfiles.bizhawk.package (+44 more)
+Nodes (52): outputs, isModule, downloadedAs, dotfiles.ai.claudeDesktop.enable, dotfiles.ai.coderabbit.enable, dotfiles.ai.omnigent.enable, dotfiles.c.enable, dotfiles.containers.enable (+44 more)
 
 ### Community 9 - "palette"
 Cohesion: 0.09
@@ -153,10 +152,6 @@ Nodes (5): creation_rules, key_groups, path_regex, age, keys
 ### Community 15 - "Domain Docs"
 Cohesion: 0.33
 Nodes (5): Before exploring, read these, Domain Docs, File structure, Flag ADR conflicts, Use the glossary's vocabulary
-
-### Community 16 - "i3/default.nix"
-Cohesion: 0.15
-Nodes (10): exec, line, dotfiles.i3.applets, dotfiles.i3.autostart, dotfiles.i3.familiarKeys, dotfiles.i3.gnome.enable, dotfiles.i3.lock.enable, dotfiles.i3.terminal (+2 more)
 
 ### Community 17 - "VCS: git"
 Cohesion: 0.50
@@ -199,8 +194,8 @@ Cohesion: 0.40
 Nodes (5): [dockercompose], editor.autoIndent, editor.defaultFormatter, editor.insertSpaces, editor.tabSize
 
 ### Community 42 - "home/default.nix"
-Cohesion: 0.06
-Nodes (14): dotfiles.containers.podmanAutostart, dotfiles.containers.podmanSocket, dotfiles.containers.registryCAs, dotfiles.containers.sharedAuth, dotfiles.containers.tui, dotfiles.containers.userRegistryConfig, dotfiles.emacs.enable, dotfiles.gnome.enable (+6 more)
+Cohesion: 0.07
+Nodes (13): dotfiles.containers.podmanAutostart, dotfiles.containers.podmanSocket, dotfiles.containers.registryCAs, dotfiles.containers.sharedAuth, dotfiles.containers.tui, dotfiles.containers.userRegistryConfig, dotfiles.emacs.enable, dotfiles.gossamer.enable (+5 more)
 
 ### Community 43 - "slip/default.nix"
 Cohesion: 0.40
@@ -210,9 +205,9 @@ Nodes (4): dotfiles.slip.notebook.init, dotfiles.slip.notebook.path, dotfiles.sl
 Cohesion: 0.50
 Nodes (4): command, formatting, nix.serverSettings, nil
 
-### Community 54 - "hyprland/default.nix"
-Cohesion: 0.20
-Nodes (9): bind, exec, dpms, dotfiles.hyprland.enable, dotfiles.hyprland.fileManager, dotfiles.hyprland.lock.enable, dotfiles.hyprland.menu, dotfiles.hyprland.terminal (+1 more)
+### Community 54 - "i3/default.nix"
+Cohesion: 0.07
+Nodes (24): bind, exec, dpms, exec, line, dotfiles.bizhawk.enable, dotfiles.bizhawk.package, dotfiles.brave.enable (+16 more)
 
 ### Community 62 - "Architecture"
 Cohesion: 0.29
@@ -224,7 +219,7 @@ Nodes (6): Apps, Editors, home-manager/, Shell, editors, and apps, slip/, zsh/
 
 ### Community 79 - "Desktop"
 Cohesion: 0.29
-Nodes (7): Desktop, gnome/, hyprland/, i3/, launch-services/, radeon-neon/, stylix/, fonts/, terminals
+Nodes (7): Desktop, gnome/, hyprland/, i3/, launch-services/, stylix/, fonts/, terminals, themes/
 
 ### Community 80 - "ssh, gnupg, onepassword, sops, yubikey, github token"
 Cohesion: 0.29
@@ -255,20 +250,20 @@ Cohesion: 0.50
 Nodes (4): Drift signals, Module notes, modules/, Rules
 
 ## Knowledge Gaps
-- **76 isolated node(s):** `dotfiles.git.localConfig`, `dotfiles.git.oauth.package`, `dotfiles.git.openCommit.mode`, `dotfiles.git.openCommit.models`, `dotfiles.git.openCommit.typeEmoji` (+71 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 353 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **76 isolated node(s):** `dotfiles.git.gitkraken.package`, `dotfiles.git.localConfig`, `dotfiles.git.oauth.package`, `dotfiles.git.openCommit.mode`, `dotfiles.git.openCommit.models` (+71 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 352 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **19 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `dotfiles.git.enable` connect `git/opencommit.nix` to `hosts/hades.nix`?**
+- **Why does `dotfiles.git.enable` connect `hosts/hades.nix` to `git/opencommit.nix`?**
   _High betweenness centrality (0.030) - this node is a cross-community bridge._
-- **What connects `dotfiles.git.localConfig`, `dotfiles.git.oauth.package`, `dotfiles.git.openCommit.mode` to the rest of the system?**
+- **What connects `dotfiles.git.gitkraken.package`, `dotfiles.git.localConfig`, `dotfiles.git.oauth.package` to the rest of the system?**
   _76 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `git/opencommit.nix` be split into smaller, more focused modules?**
-  _Cohesion score 0.0761904761904762 - nodes in this community are weakly interconnected._
-- **Why does `dotfiles.stylix.enable` connect `hosts/hades.nix` to `i3/default.nix`, `hyprland/default.nix`?**
+  _Cohesion score 0.07196969696969698 - nodes in this community are weakly interconnected._
+- **Why does `dotfiles.stylix.enable` connect `i3/default.nix` to `hosts/hades.nix`?**
   _High betweenness centrality (0.020) - this node is a cross-community bridge._
 - **Should `hades.settings.json` be split into smaller, more focused modules?**
   _Cohesion score 0.05 - nodes in this community are weakly interconnected._
