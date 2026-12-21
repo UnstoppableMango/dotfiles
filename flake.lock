@@ -1856,11 +1856,11 @@
         "workflow": "workflow"
       },
       "locked": {
-        "lastModified": 1797650909,
-        "narHash": "sha256-S0wTbxY3CUtghBqX8NktZ4LCjej9Y0jgEL1FxXbFmzs=",
+        "lastModified": 1797887864,
+        "narHash": "sha256-qUMucWem2X5fMRNEopUxby8Vbe3ybjdCvTHmiMlqLME=",
         "ref": "refs/heads/main",
-        "rev": "8171eb469d2b0c58df36896aa6f3431b4c054df3",
-        "revCount": 43,
+        "rev": "1addef5d1624c347896d1afbdc1de527631df53c",
+        "revCount": 44,
         "type": "git",
         "url": "https://gitea.thecluster.io/unmango/ai"
       },
