@@ -36,6 +36,12 @@ A Hyprland session beside GNOME and i3: waybar, hyprlauncher, dunst, hyprshot, h
   The emoji font comes from the profile even where the distro ships one, because an app in a `buildFHSEnv` sandbox (Claude Desktop) sees the host's `/etc/fonts` but the sandbox's `/usr`, so only fonts Home Manager registers remain.
 - `kitty/` and `ghostty/` are the terminals.
 
+## themes/
+
+The data of each Theme (terms in `CONTEXT.md`) that its Targets share; a Target's own module applies it, as `brave/radeon-neon.nix` does.
+
+- radeon-neon's Palette and the Backdrop's SVG come from its Mod in https://gitea.thecluster.io/ai/claude, through `unmango-ai`, and `hosts/common.nix` sets them as `dotfiles.themes.radeon-neon.{palette,backdrop}`.
+
 ## launch-services/
 
 macOS-only; `generic@aarch64-darwin` is the only configuration that builds it.

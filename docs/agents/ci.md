@@ -4,6 +4,7 @@
 
 Hercules CI builds `herculesCI.onPush.default`: the x86_64-linux checks and packages, from `mynix.flakeModules.ci`.
 `nix flake check` does not evaluate `homeConfigurations`, so `perSystem.checks` exposes the activation packages of `erik@darter` and `generic@x86_64-linux`.
+`checks.radeon-neon` checks the radeon-neon Theme's output for a minimal home.
 CI builds no other home configuration; a darwin one would need a macOS runner, which spends Actions minutes.
 
 `.github/workflows/ci.yml` runs these jobs:

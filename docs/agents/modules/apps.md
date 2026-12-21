@@ -35,6 +35,9 @@ The `homeup` command: a `home-manager switch` from a local checkout that works f
 - `bizhawk/`: BizHawk, launched as `emuhawk`, from `mangopkgs`, since nixpkgs has no package and upstream's Nix expression is no flake.
   Upstream publishes an x86_64-linux build only.
 - `brave/`: Brave.
+  `dotfiles.brave.themes.radeon-neon.enable` applies the radeon-neon Theme with two unpacked extensions, loaded with `--load-extension`: a theme for the frame, tabs, toolbar and omnibox, and a static page that replaces the new-tab page.
+  Brave's own new-tab page ignores a theme's background image, and Chrome's manifest rules don't let a theme override the page.
+  `checks/radeon-neon.nix` compares the result with the Palette.
 - `zen/`: Zen Browser, through the `zen-browser` flake's Home Manager module (`programs.zen-browser`).
 - `signal/`: the desktop app (`dotfiles.signal.desktop`) and `signal-cli` (`dotfiles.signal.cli`), each on by default under `dotfiles.signal.enable`.
   A headless host that wants the CLI alone sets `dotfiles.signal.desktop = false`.

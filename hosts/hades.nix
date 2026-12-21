@@ -61,6 +61,7 @@
 
     bizhawk.enable = true;
     brave.enable = true;
+    brave.themes.radeon-neon.enable = true;
     zen.enable = true;
     emacs.enable = true;
     fonts.enable = true;

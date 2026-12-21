@@ -45,7 +45,7 @@ Hades is also a NixOS machine, so its system half comes from the [nixos](https:/
 - `zsh/` - Powerlevel10k plus oh-my-zsh (`dotfiles.zsh.ohMyZsh.enable`) or prezto (`dotfiles.zsh.prezto.enable`)
 - `git/`, `gnupg/`, `onepassword/`, `sops/`, `ssh/` - identity and secret plumbing
 - `c/`, `containers/`, `dotnet/`, `go/`, `javascript/`, `kubernetes/`, `nix/`, `ocaml/`, `python/`, `rust/` - language toolchains
-- `gnome/`, `fonts/`, `stylix/` - desktop, fonts, theming
+- `gnome/`, `fonts/`, `stylix/`, `themes/` - desktop, fonts, theming
 - `flake-update/`, `launch-services/` - automation, and macOS Launch Services registration
 
 Every module is off until something sets its `dotfiles.<name>.enable`, so importing the modules turns nothing on.
