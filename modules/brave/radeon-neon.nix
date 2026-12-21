@@ -52,15 +52,11 @@ let
     </style>
   '';
 
-  backdrop = pkgs.runCommand "radeon-neon-backdrop.png" { nativeBuildInputs = [ pkgs.resvg ]; } ''
-    resvg ${cfg.backdrop} $out
-  '';
-
   extensions = pkgs.linkFarm "radeon-neon-brave" {
     "theme/manifest.json" = themeManifest;
     "new-tab/manifest.json" = newTabManifest;
     "new-tab/newtab.html" = newTabPage;
-    "new-tab/backdrop.png" = backdrop;
+    "new-tab/backdrop.png" = cfg.backdropPng;
   };
 in
 {

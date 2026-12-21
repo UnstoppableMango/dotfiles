@@ -4,26 +4,38 @@
   pkgs,
 }:
 let
-  home =
+  themed =
+    browsers:
     (homeFor "x86_64-linux" {
       home = {
         username = "generic";
         homeDirectory = "/home/generic";
         stateVersion = "25.11";
       };
-      dotfiles.brave.enable = true;
-      dotfiles.brave.themes.radeon-neon.enable = true;
+      dotfiles = lib.genAttrs browsers (_: {
+        enable = true;
+        themes.radeon-neon.enable = true;
+      });
     }).config;
+
+  home = themed [
+    "brave"
+    "zen"
+  ];
+  zenOnly = (themed [ "zen" ]).programs;
 
   flag = "--load-extension=";
   extensions = lib.splitString "," (
     lib.removePrefix flag (lib.findFirst (lib.hasPrefix flag) "" home.programs.brave.commandLineArgs)
   );
 in
+assert zenOnly.zen-browser.enable;
+assert !zenOnly.brave.enable && zenOnly.brave.commandLineArgs == [ ];
 pkgs.runCommand "radeon-neon-check"
   {
     nativeBuildInputs = [ pkgs.jq ];
     inherit extensions;
+    zen = "${home.home-files}/.config/zen/default";
     palette = builtins.toJSON home.dotfiles.themes.radeon-neon.palette;
   }
   ''
@@ -41,5 +53,12 @@ pkgs.runCommand "radeon-neon-check"
     [ "$(color toolbar)" = "$(gray surface-2)" ]
     [ -s "$newTab/backdrop.png" ]
     grep -q backdrop.png "$newTab/$(jq -r .chrome_url_overrides.newtab "$newTab/manifest.json")"
+
+    grep -qi "$(jq -r .roles.accent <<< "$palette")" "$zen/chrome/userChrome.css"
+    for surface in $(jq -r '.gray | with_entries(select(.key | startswith("surface-")))[]' <<< "$palette"); do
+      grep -qi "$surface" "$zen/chrome/userChrome.css"
+    done
+    [ -s "$(grep -o '/nix/store/[^")]*backdrop.png' "$zen/chrome/userContent.css")" ]
+    grep -q '"toolkit.legacyUserProfileCustomizations.stylesheets", true' "$zen/user.js"
     touch $out
   ''

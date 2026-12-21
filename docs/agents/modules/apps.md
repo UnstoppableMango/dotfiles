@@ -39,6 +39,11 @@ The `homeup` command: a `home-manager switch` from a local checkout that works f
   Brave's own new-tab page ignores a theme's background image, and Chrome's manifest rules don't let a theme override the page.
   `checks/radeon-neon.nix` compares the result with the Palette.
 - `zen/`: Zen Browser, through the `zen-browser` flake's Home Manager module (`programs.zen-browser`).
+  `dotfiles.zen.themes.radeon-neon.enable` applies the radeon-neon Theme with a `userChrome.css` and `userContent.css`, because Zen doesn't support Firefox themes.
+  The Backdrop is on `about:newtab` and on the blank page Zen shows when no tab is open.
+  By default Ctrl+T opens neither: it floats the URL bar over the current page (`zen.urlbar.replace-newtab`).
+  Home Manager then owns `~/.config/zen/profiles.ini` and declares one profile, in `~/.config/zen/default`.
+  On a machine that already ran Zen, quit Zen and rename the profile directory in use to `default` before the first switch, or Zen starts with an empty profile.
 - `signal/`: the desktop app (`dotfiles.signal.desktop`) and `signal-cli` (`dotfiles.signal.cli`), each on by default under `dotfiles.signal.enable`.
   A headless host that wants the CLI alone sets `dotfiles.signal.desktop = false`.
 

@@ -52,6 +52,7 @@ in
     stylix.enable = true;
     zed.enable = true;
     zen.enable = true;
+    zen.themes.radeon-neon.enable = true;
 
     # OIDC context only, as a side file; the admin identity is hades'.
     kubernetes.rosequartz.enable = true;
