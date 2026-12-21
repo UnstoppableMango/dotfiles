@@ -1,4 +1,9 @@
-{ lib, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 {
   options.dotfiles.themes.radeon-neon = {
     palette = lib.mkOption {
@@ -9,6 +14,15 @@
     backdrop = lib.mkOption {
       type = lib.types.path;
       description = "SVG of the Theme's Backdrop.";
+    };
+
+    backdropPng = lib.mkOption {
+      type = lib.types.package;
+      readOnly = true;
+      description = "The Backdrop rendered to PNG.";
+      default = pkgs.runCommand "radeon-neon-backdrop.png" { nativeBuildInputs = [ pkgs.resvg ]; } ''
+        resvg ${config.dotfiles.themes.radeon-neon.backdrop} $out
+      '';
     };
   };
 }

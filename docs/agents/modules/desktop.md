@@ -38,9 +38,10 @@ A Hyprland session beside GNOME and i3: waybar, hyprlauncher, dunst, hyprshot, h
 
 ## themes/
 
-The data of each Theme (terms in `CONTEXT.md`) that its Targets share; a Target's own module applies it, as `brave/radeon-neon.nix` does.
+The data of each Theme (terms in `CONTEXT.md`) that its Targets share; a Target's own module applies it, as `brave/radeon-neon.nix` and `zen/radeon-neon.nix` do.
 
 - radeon-neon's Palette and the Backdrop's SVG come from its Mod in https://gitea.thecluster.io/ai/claude, through `unmango-ai`, and `hosts/common.nix` sets them as `dotfiles.themes.radeon-neon.{palette,backdrop}`.
+  `backdropPng` is the Backdrop rendered to PNG, which Brave and Zen both use.
 
 ## launch-services/
 
