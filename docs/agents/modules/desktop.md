@@ -38,9 +38,9 @@ A Hyprland session beside GNOME and i3: waybar, hyprlauncher, dunst, hyprshot, h
 
 ## radeon-neon/
 
-The radeon-neon Theme (terms in `CONTEXT.md`), applied to each Target whose own module is enabled; it never enables an app.
+The radeon-neon Theme (terms in `CONTEXT.md`), turned on per Target: `dotfiles.brave.themes.radeon-neon.enable` themes Brave and doesn't install it.
 
-- The Palette and the Backdrop's SVG come from the radeon-neon Mod in https://gitea.thecluster.io/ai/claude, through `unmango-ai`, and `hosts/common.nix` sets both options.
+- The Palette and the Backdrop's SVG come from the radeon-neon Mod in https://gitea.thecluster.io/ai/claude, through `unmango-ai`, and `hosts/common.nix` sets them as `dotfiles.themes.radeon-neon.{palette,backdrop}`, which every Target reads.
 - The Brave Target is two unpacked extensions loaded with `--load-extension`: a theme for the frame, tabs, toolbar and omnibox, and a static page that replaces the new-tab page.
   Brave's own new-tab page ignores a theme's background image, and Chrome's manifest rules don't let a theme override the page.
 - `checks/radeon-neon.nix` compares the Target's output with the Palette.

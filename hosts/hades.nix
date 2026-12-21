@@ -61,6 +61,7 @@
 
     bizhawk.enable = true;
     brave.enable = true;
+    brave.themes.radeon-neon.enable = true;
     zen.enable = true;
     emacs.enable = true;
     fonts.enable = true;
@@ -72,7 +73,6 @@
     kitty.enable = true;
     neovim.enable = true;
     obsidian.enable = true;
-    radeon-neon.enable = true;
     signal.enable = true;
     stylix.enable = true;
     vscode.enable = true;

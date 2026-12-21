@@ -12,7 +12,7 @@ let
         stateVersion = "25.11";
       };
       dotfiles.brave.enable = true;
-      dotfiles.radeon-neon.enable = true;
+      dotfiles.brave.themes.radeon-neon.enable = true;
     }).config;
 
   flag = "--load-extension=";
@@ -24,7 +24,7 @@ pkgs.runCommand "radeon-neon-check"
   {
     nativeBuildInputs = [ pkgs.jq ];
     inherit extensions;
-    palette = builtins.toJSON home.dotfiles.radeon-neon.palette;
+    palette = builtins.toJSON home.dotfiles.themes.radeon-neon.palette;
   }
   ''
     read -r theme newTab <<< "$extensions"

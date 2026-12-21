@@ -23,7 +23,7 @@
   # `!include` skips a missing file, where a bare `include` would fail.
   nix.extraOptions = "!include ${config.xdg.configHome}/nix/nix.conf.local";
 
-  dotfiles.radeon-neon =
+  dotfiles.themes.radeon-neon =
     let
       inherit (inputs.unmango-ai.inputs) claude;
     in
