@@ -21,6 +21,11 @@
         monospace-font-name = "FiraCode Nerd Font Mono 11";
       };
 
+      # The lock screen wakes the monitors for every notification it lists.
+      "org/gnome/desktop/notifications" = {
+        show-in-lock-screen = false;
+      };
+
       "org/gnome/shell/extensions/dash-to-dock" = {
         autohide = false;
         custom-background-color = false;
