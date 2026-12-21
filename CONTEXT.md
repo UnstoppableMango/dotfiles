@@ -21,5 +21,5 @@ An app that a Theme is applied to, such as Claude Desktop, Brave or Zen Browser.
 _Avoid_: integration, port
 
 **Mod**:
-A Claude Code-only package; the radeon-neon Mod is the Claude Desktop Target of the radeon-neon Theme.
+A package that changes Claude's own interface, installed through Claude Code; the radeon-neon Mod applies the radeon-neon Theme to its Claude Desktop Target.
 _Avoid_: plugin, theme
