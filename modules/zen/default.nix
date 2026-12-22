@@ -21,8 +21,8 @@ in
     };
   };
 
-  config.programs.zen-browser = {
-    inherit (cfg) enable;
+  config.programs.zen-browser = lib.mkIf cfg.enable {
+    enable = true;
     policies.ExtensionSettings = lib.mapAttrs (_: slug: {
       install_url = "https://addons.mozilla.org/firefox/downloads/latest/${slug}/latest.xpi";
       installation_mode = "force_installed";
