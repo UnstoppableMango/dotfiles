@@ -37,7 +37,7 @@ A library that ships a Theme to other people's pages, such as a web component li
 _Avoid_: Target, design system
 
 **Installed**:
-A Theme or Mod is Installed when it is present on a machine; installing is Nix's job.
+A Theme or Mod is Installed for a Target when Nix has set it up for that Target on a machine; a Theme Installed for Zen is not Installed for Brave.
 _Avoid_: enabled
 
 **On**:
