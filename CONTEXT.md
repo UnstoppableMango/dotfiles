@@ -35,3 +35,11 @@ _Avoid_: plugin, theme
 **Kit**:
 A library that ships a Theme to other people's pages, such as a web component library; unlike a Target, it is not an app of this home.
 _Avoid_: Target, design system
+
+**Installed**:
+A Theme or Mod is Installed for a Target when Nix has set it up for that Target on a machine; a Theme Installed for Zen is not Installed for Brave.
+_Avoid_: enabled
+
+**On**:
+A Theme is On when its Target draws it, and Off otherwise; for Claude a command switches it, while Brave and Zen have no switch, so for them Installed means On.
+_Avoid_: active, applied
