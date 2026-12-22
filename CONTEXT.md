@@ -23,3 +23,7 @@ _Avoid_: integration, port
 **Mod**:
 A package that changes Claude's own interface, installed through Claude Code; the radeon-neon Mod applies the radeon-neon Theme to its Claude Desktop Target.
 _Avoid_: plugin, theme
+
+**Kit**:
+A library that ships a Theme to other people's pages, such as a web component library; unlike a Target, it is not an app of this home.
+_Avoid_: Target, design system
