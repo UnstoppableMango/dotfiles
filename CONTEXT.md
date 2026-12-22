@@ -5,7 +5,7 @@ One user's home environment, and the looks applied across its apps.
 ## Theming
 
 **Theme**:
-A named look, such as radeon-neon, made of a Palette and an optional Backdrop.
+A named look, such as radeon-neon, made of a Palette, an optional Backdrop and optional Assets.
 _Avoid_: skin, color scheme
 
 **Palette**:
@@ -16,9 +16,17 @@ _Avoid_: colors file, scheme
 A Theme's background art, such as radeon-neon's neon skyline.
 _Avoid_: wallpaper, scene
 
+**Asset**:
+A Theme's file beyond its colors and Backdrop, such as a sound, a font or an icon set, read only by the Renderers that understand it.
+_Avoid_: resource, extra
+
 **Target**:
 An app that a Theme is applied to, such as Claude Desktop, Brave or Zen Browser.
 _Avoid_: integration, port
+
+**Renderer**:
+A repository that applies any Theme to one family of Targets, such as `design/browsers` for Brave and Zen Browser.
+_Avoid_: adapter, integration, Component
 
 **Mod**:
 A package that changes Claude's own interface, installed through Claude Code; the radeon-neon Mod applies the radeon-neon Theme to its Claude Desktop Target.
