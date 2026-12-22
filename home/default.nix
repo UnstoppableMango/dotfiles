@@ -9,6 +9,7 @@
     ./ssh.nix
     ./vscode
     ./vscodium.nix
+    ./zen.nix
   ];
 
   home.username = lib.mkDefault "erik";
