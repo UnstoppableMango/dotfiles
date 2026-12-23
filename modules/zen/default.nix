@@ -1,4 +1,9 @@
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   cfg = config.dotfiles.zen;
 in
@@ -21,11 +26,23 @@ in
     };
   };
 
-  config.programs.zen-browser = lib.mkIf cfg.enable {
-    enable = true;
-    policies.ExtensionSettings = lib.mapAttrs (_: slug: {
-      install_url = "https://addons.mozilla.org/firefox/downloads/latest/${slug}/latest.xpi";
-      installation_mode = "force_installed";
-    }) cfg.extensions;
+  config = lib.mkIf cfg.enable {
+    programs.zen-browser = {
+      enable = true;
+      policies.ExtensionSettings = lib.mapAttrs (_: slug: {
+        install_url = "https://addons.mozilla.org/firefox/downloads/latest/${slug}/latest.xpi";
+        installation_mode = "force_installed";
+      }) cfg.extensions;
+    };
+
+    # GLib skips a desktop entry whose bare Exec isn't on PATH, as in Claude Desktop's sandbox.
+    xdg.dataFile."applications/zen-beta.desktop".source =
+      let
+        zen = config.programs.zen-browser.finalPackage;
+      in
+      pkgs.runCommand "zen-beta.desktop" { } ''
+        substitute ${zen}/share/applications/zen-beta.desktop $out \
+          --replace-fail "Exec=zen-beta" "Exec=${zen}/bin/zen-beta"
+      '';
   };
 }
