@@ -9,6 +9,7 @@
 
   config = lib.mkIf config.dotfiles.nix.enable {
     home.packages = with pkgs; [
+      hci
       nil
       nixd
       nix-init
