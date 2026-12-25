@@ -6,10 +6,10 @@ One directory per user: what that user turns on, on every host and on each one.
 ## Rules
 
 - `default.nix` holds what the user wants on every host they have a home on.
-  A toggle that one of their hosts lacks goes in that host's pair file instead.
+  A toggle they want on only some hosts goes in the pair file of each host that has it.
 - `<host>.nix` holds what is true of that user on that host alone: a signing key, a kubeconfig, secrets encrypted to that host's key, the toggles and packages only that home has.
 - Set nothing here that every account on a machine shares; that goes in `hosts/<host>.nix`.
-- Set no identifying values here; erik's go in `home/`, and another identity's go in its own flake.
+- Set no value here that follows the identity to every host (a name, an email, a secret); erik's go in `home/`, and another identity's go in its own flake.
 - Write literal toggles, for the reason in [hosts/](../hosts/AGENTS.md#rules).
 - To give a user a home on another host, add the host to their list in `flake.nix`.
   A pair file is optional.

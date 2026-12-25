@@ -5,7 +5,8 @@
 Every file falls into one of two buckets.
 `modules/` is the class bucket: it describes how a piece of software is configured, mechanically, with no identity baked in.
 `home/` is the instance bucket: it holds this person's actual values.
-`users/` and `hosts/` hold no personal values, only composition: `users/` is what a user turns on, and `hosts/` is what a machine's accounts share.
+`users/` and `hosts/` are composition: `users/` is what a user turns on, plus the values that belong to one user on one machine (a signing key), and `hosts/` is what a machine's accounts share.
+A value that follows the identity to every host goes in `home/`.
 
 An opinionated value is not automatically identity.
 A curated set that any consumer of this flake would plausibly want belongs in `modules/` as an option default rather than as a literal in `home/`.
