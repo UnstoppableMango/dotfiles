@@ -5,7 +5,7 @@
 Every file falls into one of two buckets.
 `modules/` is the class bucket: it describes how a piece of software is configured, mechanically, with no identity baked in.
 `home/` is the instance bucket: it holds this person's actual values.
-`hosts/` holds no personal values, only composition.
+`users/` and `hosts/` hold no personal values, only composition: `users/` is what a user turns on, and `hosts/` is what a machine's accounts share.
 
 An opinionated value is not automatically identity.
 A curated set that any consumer of this flake would plausibly want belongs in `modules/` as an option default rather than as a literal in `home/`.
@@ -20,11 +20,18 @@ Before adding or moving a file:
 2. Does the file hardcode a literal (an email, a color hex, a hostname, an API key path, one person's editor choice)?
    That literal belongs in `home/`, or the class module needs an option that `home/` supplies.
 3. Is it an `enable` toggle rather than a value?
-   Set it in each host file that wants it.
+   Set it in `users/<user>/default.nix` when the user wants it on every host, in `users/<user>/<host>.nix` when they want it on one, and in `hosts/<host>.nix` when every account on the machine needs it.
 4. Is a module accreting config for one sub-tool?
    Split it into a submodule directory.
 5. Would the value differ between machines?
-   It goes in `hosts/<machine>.nix`.
+   It goes in `hosts/<machine>.nix` when every account there shares it (the platform, a display, a distribution workaround).
+   It goes in `users/<user>/<machine>.nix` when it belongs to one user on that machine (a signing key, a kubeconfig, a secret encrypted to that machine's key).
+
+## Users and hosts
+
+A user can have a home on several hosts, and a host can carry several users.
+`flake.nix` holds that relation as a list of hosts per user, and builds each `<user>@<host>` from `hosts/common.nix`, the host file, the user's `default.nix`, and the pair file if there is one.
+An identity outside this repo, such as tz's, extends the built `tz@hades` configuration rather than composing the files itself, so nothing under `users/` or `hosts/` is exported.
 
 ## No shared-identity layer
 

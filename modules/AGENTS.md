@@ -13,7 +13,7 @@ Personalization enters only as a `dotfiles.<x>.<y>` option (data), never as a li
   A consumer overrides with a plain assignment; there is no separate taste toggle.
 - Never set `nixpkgs.overlays`, `nixpkgs.config`, or `nix.package`; `hosts/common.nix` owns them (see [architecture](../docs/agents/architecture.md#nixpkgs-ownership)).
   A module that writes `nix.settings` leaves `nix.package` alone.
-- Never branch on the host inside a module; a value that differs between machines goes in `hosts/<machine>.nix`.
+- Never branch on the host inside a module; a value that differs between machines goes in `hosts/<machine>.nix`, or in `users/<user>/<machine>.nix` when it belongs to one user there.
 - When a module accretes config for one sub-tool (more than one or two files), split it into a submodule directory with its own `default.nix`, aggregated by the parent (`kubernetes/{k9s,openshift,rosequartz}`, `zsh/{oh-my-zsh,prezto}`).
 - A module that runs a local stdio MCP server splits `enable` (packages, LSP servers, skills) from `mcp.enable` (the server registration, default `false`), because every configured server starts with each Claude Code and Copilot CLI session.
   A project that wants one of those servers declares it in a repo-local `.mcp.json`.

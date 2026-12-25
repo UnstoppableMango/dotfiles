@@ -21,15 +21,17 @@ Set `HOME_CONFIG` to build another, for example `make build HOME_CONFIG=erik@had
 
 ## Architecture
 
-Three top-level directories, in dependency order.
+Four top-level directories, in dependency order.
 Each has an `AGENTS.md` with the rules for files in it; read it before adding or moving a file there.
 
 - [`modules/`](modules/AGENTS.md): generic, option-driven software configuration with no identity baked in.
   Declares `dotfiles.*` options; sets no personal values.
 - [`home/`](home/AGENTS.md): erik's identity (the account, git email, GNOME dconf, secrets).
   Consumes `dotfiles.*`; declares none.
-- [`hosts/`](hosts/AGENTS.md): one file per home configuration, plus `common.nix`, which every configuration is built on.
-  The only entrypoints.
+- [`users/`](users/AGENTS.md): one directory per user: what they turn on everywhere, and what is true of them on one host.
+- [`hosts/`](hosts/AGENTS.md): one file per machine, with what every account on it shares, plus `common.nix`, which every configuration is built on.
+
+A user and a host combine many-to-many: `flake.nix` lists the hosts each user has a home on and builds `<user>@<host>` from the two.
 
 The reasoning behind the split is in [docs/agents/architecture.md](docs/agents/architecture.md).
 

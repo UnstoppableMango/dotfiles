@@ -13,11 +13,11 @@ erik's instance values: the account, git identity and aliases, vscode's default-
 ## Files
 
 - `account.nix` carries no identity: `homeDirectory` is `lib.mkDefault "/home/${config.home.username}"`, and it sets no username.
-  `hosts/server.nix` imports it directly and sets its own username, since it skips the rest of `home/`.
+  `users/erik/default.nix` imports it directly and sets the username, since `erik@server` and `erik@theia` skip the rest of `home/`.
 - `default.nix` imports the rest and supplies `home.username = lib.mkDefault "erik";`, so it can be composed with a different username without a conflicting-definitions error.
   It also sets `ai.router.apiKeySecret` and `dotfiles.github.token.secret`, which turn those modules on.
-- `default.nix` and `account.nix` are reached by relative import from host files rather than exported, since nothing outside this repo imports either by name.
-- `vscode/hades.nix` is the one file `default.nix` does not import, because that VS Code profile exists on hades alone; `hosts/hades.nix` imports it.
+- `default.nix` and `account.nix` are reached by relative import from `users/erik/` rather than exported, since nothing outside this repo imports either by name.
+- `vscode/hades.nix` is the one file `default.nix` does not import, because that VS Code profile exists on hades alone; `users/erik/hades.nix` imports it.
 - `git.nix` holds `dotfiles.git.signing.allowedSigners` (see [git](../docs/agents/modules/git.md)).
 - `ssh.nix` holds each YubiKey's `sshKey` values (see [security](../docs/agents/modules/security.md#yubikey)).
 - `containers/` points `dotfiles.containers.registryCAs` at the-cluster's Nixery with copies of the nixos repo's `modules/pki` CAs.

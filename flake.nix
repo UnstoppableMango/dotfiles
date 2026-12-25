@@ -201,6 +201,7 @@
   outputs =
     inputs@{ flake-parts, self, ... }:
     let
+      inherit (inputs.nixpkgs) lib;
       overlay = import ./overlay.nix { inherit inputs; };
 
       homeFor =
@@ -216,11 +217,33 @@
               direnv-instant.homeModules.direnv-instant
               self.homeModules.dotfiles
             ])
-            ++ [
-              (import ./hosts/common.nix { inherit inputs; })
-              host
-            ];
+            ++ [ (import ./hosts/common.nix { inherit inputs; }) ]
+            ++ lib.toList host;
         };
+
+      # The hosts each user has a home on.
+      homes = {
+        erik = [
+          "darter"
+          "hades"
+          "server"
+          "theia"
+        ];
+        tz = [ "hades" ];
+      };
+
+      # `users/<user>/<host>.nix` holds what is true of that pair alone.
+      homeOn =
+        user: host:
+        lib.nameValuePair "${user}@${host}" (
+          homeFor "x86_64-linux" (
+            [
+              ./hosts/${host}.nix
+              ./users/${user}
+            ]
+            ++ lib.optional (builtins.pathExists ./users/${user}/${host}.nix) ./users/${user}/${host}.nix
+          )
+        );
     in
     flake-parts.lib.mkFlake { inherit inputs; } {
       systems = import inputs.systems;
@@ -252,12 +275,7 @@
           ./modules/neovim/nixvim-gossamer.nix
         ];
 
-        homeConfigurations = {
-          "erik@darter" = homeFor "x86_64-linux" ./hosts/darter.nix;
-          "erik@hades" = homeFor "x86_64-linux" ./hosts/hades.nix;
-          "erik@server" = homeFor "x86_64-linux" ./hosts/server.nix;
-          "erik@theia" = homeFor "x86_64-linux" ./hosts/theia.nix;
-          "tz@hades" = homeFor "x86_64-linux" ./hosts/tz-hades.nix;
+        homeConfigurations = lib.concatMapAttrs (user: lib.flip lib.genAttrs' (homeOn user)) homes // {
           "generic@x86_64-linux" = homeFor "x86_64-linux" ./hosts/generic-linux.nix;
           "generic@aarch64-darwin" = homeFor "aarch64-darwin" ./hosts/generic.nix;
           "generic@container" = homeFor "x86_64-linux" ./hosts/container.nix;
