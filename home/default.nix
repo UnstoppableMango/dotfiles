@@ -21,7 +21,6 @@
     devctl
     dix
     glow
-    mise
     nano
     fastfetch
     openssl
