@@ -34,7 +34,8 @@ Hades is also a NixOS machine, so its system half comes from the [nixos](https:/
 
 - `modules/` - option-driven software config, no identity
 - `home/` - my identity and taste (including the account), consuming those options
-- `hosts/` - one file per home configuration: which modules it turns on, plus what is true of it alone; `common.nix` is what all of them are built on
+- `users/` - one directory per user: which modules they turn on everywhere, plus what is true of them on one host
+- `hosts/` - one file per machine: what every account on it shares; `common.nix` is what all configurations are built on
 
 `modules/` is flat: one directory per piece of software, each with a `default.nix`, imported by existing rather than by being listed.
 
@@ -99,7 +100,7 @@ Add this repo as an input, import `homeModules.dotfiles`, and turn on the module
 }
 ```
 
-Everything under `home/` and `hosts/` is my identity and my machines; it is not exported and not meant to be consumed.
+Everything under `home/`, `users/` and `hosts/` is my identity and my machines; it is not exported and not meant to be consumed.
 
 Defaults that are mine rather than everyone's, and that you will probably want to override:
 

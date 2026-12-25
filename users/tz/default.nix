@@ -1,8 +1,8 @@
 { lib, pkgs, ... }:
 {
-  # tz's account on hades, for work. The system account comes from the `tz`
-  # users instance in the nixos repo, which also installs the Home Manager
-  # CLI, the 1Password app and Tailscale. Nothing here names an employer or a
+  # The work account. Its system account comes from the `tz` users instance
+  # in the nixos repo, which also installs the Home Manager CLI, the
+  # 1Password app and Tailscale. Nothing here names an employer or a
   # person: github.com/erasmussen-tz/dotfiles extends this configuration with
   # the identity (git name, email and signing key, AWS profiles, the
   # 1Password reference for the OpenRouter key).
@@ -20,7 +20,6 @@
   };
 
   dotfiles = {
-    fonts.enable = true;
     git.enable = true;
     kitty.enable = true;
     ssh.enable = true;

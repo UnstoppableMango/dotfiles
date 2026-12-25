@@ -1,7 +1,7 @@
 # tz: first login on hades
 
 tz is the work account on hades.
-`hosts/tz-hades.nix` here holds its tools, https://github.com/erasmussen-tz/dotfiles adds the identity, and the nixos repo holds the system side (the account, zsh, the 1Password app, Tailscale).
+`users/tz/` here holds its tools, https://github.com/erasmussen-tz/dotfiles adds the identity, and the nixos repo holds the system side (the account, zsh, the 1Password app, Tailscale).
 What follows is the part no configuration can do: deploying, then signing in.
 
 ## Deploy
