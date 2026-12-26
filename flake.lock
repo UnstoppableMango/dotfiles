@@ -46,6 +46,28 @@
         "type": "github"
       }
     },
+    "agents-nix": {
+      "inputs": {
+        "nixpkgs": [
+          "unmango-ai",
+          "skills",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797818899,
+        "narHash": "sha256-X1dzJ51Kvv86Uw2uO8k1Z0hysUn4GntyMWcBBOMFVcQ=",
+        "owner": "sudosubin",
+        "repo": "agents.nix",
+        "rev": "8f46871019e71fac77a07af7fd940fd51d11d0b0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "sudosubin",
+        "repo": "agents.nix",
+        "type": "github"
+      }
+    },
     "ai-nix": {
       "inputs": {
         "ci": [
@@ -208,22 +230,6 @@
         "owner": "tinted-theming",
         "repo": "base16-vim",
         "rev": "577fe8125d74ff456cf942c733a85d769afe58b7",
-        "type": "github"
-      }
-    },
-    "caveman": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1787282775,
-        "narHash": "sha256-FagkzOnjW9tqeaAK8NX1X8REsjWRRMqfrvhByEtrAXM=",
-        "owner": "JuliusBrussee",
-        "repo": "caveman",
-        "rev": "2f49f0e1a352aa810e70056b7930aeb0b3d219b4",
-        "type": "github"
-      },
-      "original": {
-        "owner": "JuliusBrussee",
-        "repo": "caveman",
         "type": "github"
       }
     },
@@ -1301,22 +1307,6 @@
         "type": "github"
       }
     },
-    "i-have-adhd": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1787325926,
-        "narHash": "sha256-isZtYWU+o32+JpslZlPH/T8HV+b4lHESJHCEWvm0kA8=",
-        "owner": "ayghri",
-        "repo": "i-have-adhd",
-        "rev": "b42a45a068e080294924bfba19a7a2e8944c48ff",
-        "type": "github"
-      },
-      "original": {
-        "owner": "ayghri",
-        "repo": "i-have-adhd",
-        "type": "github"
-      }
-    },
     "mangonix": {
       "inputs": {
         "flake-parts": "flake-parts_2",
@@ -1652,22 +1642,6 @@
       "original": {
         "owner": "unmango",
         "repo": "pkgs",
-        "type": "github"
-      }
-    },
-    "mattpocock-skills": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1796641915,
-        "narHash": "sha256-FU/CPeAqkPG/uxgr5whV8KHBMIDeGlNlvnt8bJm4dt4=",
-        "owner": "mattpocock",
-        "repo": "skills",
-        "rev": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
-        "type": "github"
-      },
-      "original": {
-        "owner": "mattpocock",
-        "repo": "skills",
         "type": "github"
       }
     },
@@ -2214,23 +2188,6 @@
         "url": "https://gitea.thecluster.io/ai/opencode"
       }
     },
-    "ponytail": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1793243094,
-        "narHash": "sha256-CY0EifTY0UVc6/FPGVJjEfYEf/8QLsINQmoYYKZYh98=",
-        "owner": "DietrichGebert",
-        "repo": "ponytail",
-        "rev": "7801d061243d7b753bad0e0b3c057cd250b11755",
-        "type": "github"
-      },
-      "original": {
-        "owner": "DietrichGebert",
-        "ref": "v5.3.3",
-        "repo": "ponytail",
-        "type": "github"
-      }
-    },
     "pulumi2nix": {
       "inputs": {
         "flake-parts": [
@@ -2415,11 +2372,11 @@
     },
     "skills": {
       "inputs": {
+        "agents-nix": "agents-nix",
         "ai-nix": [
           "unmango-ai",
           "ai-nix"
         ],
-        "caveman": "caveman",
         "ci": [
           "unmango-ai",
           "ci"
@@ -2431,13 +2388,10 @@
         "home-manager": [
           "unmango-ai"
         ],
-        "i-have-adhd": "i-have-adhd",
-        "mattpocock-skills": "mattpocock-skills",
         "nixpkgs": [
           "unmango-ai",
           "nixpkgs"
         ],
-        "ponytail": "ponytail",
         "systems": [
           "unmango-ai",
           "systems"
@@ -2448,11 +2402,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797892396,
-        "narHash": "sha256-8njNlxDegMUSv6h4N3nzjT07Q68tvS/RjNFX4gh7tos=",
-        "ref": "refs/heads/main",
-        "rev": "e17d2551232cfaf5a97d1374539e371f670b28dd",
-        "revCount": 10,
+        "lastModified": 1798184586,
+        "narHash": "sha256-zJ2k3iU03ox5BDBGFM2BZgcrllhu+GsZX/JgOp6qzIA=",
+        "ref": "claude/add-hallmark",
+        "rev": "0b8f78164eb7224925f9e90b279c5ac16aa35b33",
+        "revCount": 12,
         "type": "git",
         "url": "https://gitea.thecluster.io/ai/skills"
       },
@@ -2793,11 +2747,11 @@
         "workflow": "workflow"
       },
       "locked": {
-        "lastModified": 1797892550,
-        "narHash": "sha256-UDWRFia/DzASRjZUD7066OExEiLQ8YijO1M07zCy/bI=",
-        "ref": "refs/heads/main",
-        "rev": "15f023bd78789556a0152ef93b81af849e4370c6",
-        "revCount": 45,
+        "lastModified": 1798184664,
+        "narHash": "sha256-WLgy0OWi+vkDo/DVookBBWgWwhLsx2eBgPHcv1WGtgk=",
+        "ref": "claude/enable-hallmark",
+        "rev": "7983ed190b98c16b0c43a4a76b37f842e8ae2c97",
+        "revCount": 47,
         "type": "git",
         "url": "https://gitea.thecluster.io/unmango/ai"
       },
