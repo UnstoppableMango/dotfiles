@@ -14,6 +14,7 @@ So does OpenRouter (`ai.router`); see [modules/openrouter/](#modulesopenrouter).
 - `t3code.nix` runs `t3 serve --lan` as a user service rather than `t3 service install`, which manages its own downloaded runtime.
   It listens on every interface and admits only paired devices; `t3 connect`, run once, adds T3 Connect's relay for access from outside the LAN.
   The tailnet on hades is the work account's, with shields up, so it is not a route for erik's phone.
+  It owns `~/.local/share/applications/com.t3tools.T3Code.desktop`, named after the window's app id, because the app writes a hidden entry there on each start, which leaves GNOME showing a gear icon and no pin; the package's `t3code.desktop` is hidden so the app is listed once.
 
 ### coderabbit.nix
 
