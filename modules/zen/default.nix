@@ -24,6 +24,18 @@ in
         The ID is the add-on's `browser_specific_settings.gecko.id`; Zen ignores an entry whose ID doesn't match the file it downloads.
       '';
     };
+
+    spaces = lib.mkOption {
+      type = lib.types.attrsOf (lib.types.attrsOf lib.types.str);
+      default = { };
+      example = {
+        Cluster.Gitea = "https://gitea.example.com";
+      };
+      description = ''
+        Spaces Zen declares in the default profile, each as pin title to URL, with the pins ordered by title.
+        Home Manager applies them only while Zen is closed, and leaves pins added by hand alone.
+      '';
+    };
   };
 
   config = lib.mkIf cfg.enable {
@@ -33,6 +45,18 @@ in
         install_url = "https://addons.mozilla.org/firefox/downloads/latest/${slug}/latest.xpi";
         installation_mode = "force_installed";
       }) cfg.extensions;
+
+      profiles.default.spaces = lib.mapAttrs (_: pins: {
+        pins = lib.listToAttrs (
+          lib.imap0 (position: title: {
+            name = title;
+            value = {
+              inherit position;
+              url = pins.${title};
+            };
+          }) (lib.attrNames pins)
+        );
+      }) cfg.spaces;
     };
 
     # GLib skips a desktop entry whose bare Exec isn't on PATH, as in Claude Desktop's sandbox.

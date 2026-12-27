@@ -188,6 +188,12 @@
       inputs.home-manager.follows = "home-manager";
     };
 
+    # Private: only exports/links.json is read, for Zen's Cluster space.
+    architecture = {
+      url = "github:unmango/architecture/claude/project-thread-xunbl0";
+      flake = false;
+    };
+
     unmango-ai = {
       url = "git+https://gitea.thecluster.io/unmango/ai";
       inputs.nixpkgs.follows = "nixpkgs";

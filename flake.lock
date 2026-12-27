@@ -165,6 +165,23 @@
         "type": "github"
       }
     },
+    "architecture": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798339744,
+        "narHash": "sha256-+kut0w4VfguwpjX+NaPlyW4IX/uClbLTveXGTed5mnU=",
+        "owner": "unmango",
+        "repo": "architecture",
+        "rev": "5fd0fc3d3588089a5f9f763a08d82a63fb38ab1b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "unmango",
+        "ref": "claude/project-thread-xunbl0",
+        "repo": "architecture",
+        "type": "github"
+      }
+    },
     "base16": {
       "inputs": {
         "fromYaml": "fromYaml"
@@ -2278,6 +2295,7 @@
     },
     "root": {
       "inputs": {
+        "architecture": "architecture",
         "clan-core": "clan-core",
         "devctl": "devctl",
         "direnv-instant": "direnv-instant",
