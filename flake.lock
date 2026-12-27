@@ -360,6 +360,22 @@
         "url": "https://gitea.thecluster.io/ai/claude"
       }
     },
+    "comment-cleanup": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1785949626,
+        "narHash": "sha256-3Y58GVP+7sDPeVhgAhLYxfLBqRsygXYkzHu7Seaujbw=",
+        "ref": "refs/heads/main",
+        "rev": "fcf48167de587108ef72399096e0afff7f5f0668",
+        "revCount": 4,
+        "type": "git",
+        "url": "https://gist.github.com/bavanws/123e0343f8a79cec825d9141124a0a83.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://gist.github.com/bavanws/123e0343f8a79cec825d9141124a0a83.git"
+      }
+    },
     "crane": {
       "locked": {
         "lastModified": 1762538466,
@@ -2398,6 +2414,7 @@
           "unmango-ai",
           "ci"
         ],
+        "comment-cleanup": "comment-cleanup",
         "flake-parts": [
           "unmango-ai",
           "flake-parts"
@@ -2419,11 +2436,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798184586,
-        "narHash": "sha256-zJ2k3iU03ox5BDBGFM2BZgcrllhu+GsZX/JgOp6qzIA=",
-        "ref": "claude/add-hallmark",
-        "rev": "0b8f78164eb7224925f9e90b279c5ac16aa35b33",
-        "revCount": 12,
+        "lastModified": 1798262869,
+        "narHash": "sha256-nPY1BabLhA8Fo/x5iGbtbJY7wtiOzTRvOjrtwipEP5c=",
+        "ref": "refs/heads/main",
+        "rev": "67f7851739f8c08009919edfcb661059b6ab8dbb",
+        "revCount": 14,
         "type": "git",
         "url": "https://gitea.thecluster.io/ai/skills"
       },
@@ -2764,10 +2781,10 @@
         "workflow": "workflow"
       },
       "locked": {
-        "lastModified": 1798184664,
-        "narHash": "sha256-WLgy0OWi+vkDo/DVookBBWgWwhLsx2eBgPHcv1WGtgk=",
-        "ref": "claude/enable-hallmark",
-        "rev": "7983ed190b98c16b0c43a4a76b37f842e8ae2c97",
+        "lastModified": 1798316579,
+        "narHash": "sha256-+7v98KbiIbIhNN6Q1V79J3NyzdXlT/uuyrFbvTc/xtU=",
+        "ref": "refs/heads/main",
+        "rev": "6f8a8cc3af37718ab444bddccd67b370c6e8ac3c",
         "revCount": 47,
         "type": "git",
         "url": "https://gitea.thecluster.io/unmango/ai"
