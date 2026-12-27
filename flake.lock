@@ -168,16 +168,15 @@
     "architecture": {
       "flake": false,
       "locked": {
-        "lastModified": 1798339744,
-        "narHash": "sha256-+kut0w4VfguwpjX+NaPlyW4IX/uClbLTveXGTed5mnU=",
+        "lastModified": 1798344300,
+        "narHash": "sha256-Pc+clECWPrl67jHF20bpeFqSEdRVJC8DUIBiaF8Ovn0=",
         "owner": "unmango",
         "repo": "architecture",
-        "rev": "5fd0fc3d3588089a5f9f763a08d82a63fb38ab1b",
+        "rev": "3730d979a11c89c7fab299ea06d4bcc331609c61",
         "type": "github"
       },
       "original": {
         "owner": "unmango",
-        "ref": "claude/project-thread-xunbl0",
         "repo": "architecture",
         "type": "github"
       }

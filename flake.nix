@@ -190,7 +190,7 @@
 
     # Private: only exports/links.json is read, for Zen's Cluster space.
     architecture = {
-      url = "github:unmango/architecture/claude/project-thread-xunbl0";
+      url = "github:unmango/architecture";
       flake = false;
     };
 
