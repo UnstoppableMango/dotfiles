@@ -347,11 +347,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797886468,
-        "narHash": "sha256-txifTdEQsJjdWuYIK5wpHvxgWkTYdiXL5nz1deNxKI8=",
+        "lastModified": 1798342191,
+        "narHash": "sha256-CoZAlgl5kqic6dBBNopUGfyC0X5j61ZYtRzRmCzbPdk=",
         "ref": "refs/heads/main",
-        "rev": "9fdff37849b0d2b39d20af8d8e30be06a5f15873",
-        "revCount": 6,
+        "rev": "07731af64a0e642f03c50ab15475d90e43864d83",
+        "revCount": 9,
         "type": "git",
         "url": "https://gitea.thecluster.io/ai/claude"
       },
@@ -460,6 +460,37 @@
       "original": {
         "type": "tarball",
         "url": "https://git.clan.lol/clan/data-mesher/archive/main.tar.gz"
+      }
+    },
+    "design-browsers": {
+      "inputs": {
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "home-manager": [],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "systems": [
+          "systems"
+        ],
+        "treefmt-nix": [
+          "treefmt-nix"
+        ],
+        "zen-browser": []
+      },
+      "locked": {
+        "lastModified": 1798346463,
+        "narHash": "sha256-9rl6quB76L6tG6DKDUAIfq9fmhIAiYJ6C8JNqk2rIcE=",
+        "ref": "refs/heads/main",
+        "rev": "71f9a559ccd4facf693e97322984632ec62eb92c",
+        "revCount": 2,
+        "type": "git",
+        "url": "https://gitea.thecluster.io/design/browsers"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://gitea.thecluster.io/design/browsers"
       }
     },
     "devctl": {
@@ -2308,10 +2339,40 @@
         "type": "github"
       }
     },
+    "radeon-neon": {
+      "inputs": {
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "systems": [
+          "systems"
+        ],
+        "treefmt-nix": [
+          "treefmt-nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798173886,
+        "narHash": "sha256-QK4NQH/5zyHK5dgtrE1VCmnzTwt9ja89AerCVVtPals=",
+        "ref": "refs/heads/main",
+        "rev": "db31d50ba7e5445ec5a177381565ebc6d366b1ab",
+        "revCount": 2,
+        "type": "git",
+        "url": "https://gitea.thecluster.io/design/radeon-neon"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://gitea.thecluster.io/design/radeon-neon"
+      }
+    },
     "root": {
       "inputs": {
         "architecture": "architecture",
         "clan-core": "clan-core",
+        "design-browsers": "design-browsers",
         "devctl": "devctl",
         "direnv-instant": "direnv-instant",
         "flake-parts": "flake-parts",
@@ -2330,6 +2391,7 @@
         "nixd": "nixd",
         "nixpkgs": "nixpkgs_2",
         "nixvim": "nixvim",
+        "radeon-neon": "radeon-neon",
         "slip": "slip",
         "sops-nix": "sops-nix",
         "stylix": "stylix",
@@ -2781,11 +2843,11 @@
         "workflow": "workflow"
       },
       "locked": {
-        "lastModified": 1798316579,
-        "narHash": "sha256-+7v98KbiIbIhNN6Q1V79J3NyzdXlT/uuyrFbvTc/xtU=",
+        "lastModified": 1798346495,
+        "narHash": "sha256-DF/GV2HmkDSgXp14FaLIEY1pChjCjtxZKTup9gihhVA=",
         "ref": "refs/heads/main",
-        "rev": "6f8a8cc3af37718ab444bddccd67b370c6e8ac3c",
-        "revCount": 47,
+        "rev": "6afdcf3a2c1d59601a920e1fdbdbe90aab359227",
+        "revCount": 48,
         "type": "git",
         "url": "https://gitea.thecluster.io/unmango/ai"
       },

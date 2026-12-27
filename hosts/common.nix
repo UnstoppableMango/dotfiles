@@ -23,14 +23,15 @@
   # `!include` skips a missing file, where a bare `include` would fail.
   nix.extraOptions = "!include ${config.xdg.configHome}/nix/nix.conf.local";
 
-  dotfiles.themes.radeon-neon =
-    let
-      inherit (inputs.unmango-ai.inputs) claude;
-    in
-    {
-      inherit (claude.lib.radeon-neon) palette;
-      backdrop = claude.packages.${pkgs.stdenv.hostPlatform.system}.radeon-neon-scene;
-    };
+  # design/browsers applies the Theme to Brave and Zen; Claude's Mod takes it separately.
+  design.theme = {
+    inherit (inputs.radeon-neon.lib.themes.radeon-neon) palette;
+    backdrop = inputs.radeon-neon.packages.${pkgs.stdenv.hostPlatform.system}.backdrop;
+  };
+  ai.claude.mods.radeon-neon = {
+    enable = lib.mkDefault true;
+    inherit (config.design.theme) palette backdrop;
+  };
   dotfiles.ssh.hosts = inputs.hosts.lib.addresses;
   # One pin per hostname, titled with the hostname where an app has several.
   dotfiles.zen.spaces.Cluster = lib.listToAttrs (

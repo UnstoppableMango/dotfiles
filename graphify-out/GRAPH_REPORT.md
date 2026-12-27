@@ -1,17 +1,17 @@
-# Graph Report - dotfiles  (2026-12-25)
+# Graph Report - dotfiles  (2026-12-27)
 
 ## Corpus Check
-- 142 files · ~34,011 words
+- 138 files · ~33,660 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 6 file(s) not represented in the graph (top: (none) 4, .lock 1, .zsh 1)
 
 ## Summary
-- 617 nodes · 783 edges · 65 communities (46 shown, 19 thin omitted)
+- 607 nodes · 766 edges · 63 communities (45 shown, 18 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `4069d947`
+- Built from commit: `4bdd8d4e`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -21,7 +21,7 @@
 - Forge: GitHub
 - image
 - home/
-- brave/radeon-neon.nix
+- dotfiles.stylix.enable
 - erik/hades.nix
 - palette
 - hosts/container.nix
@@ -37,12 +37,10 @@
 - dotfiles
 - triage-labels.md
 - Agent skills
-- ci.md
-- flake.nix
+- hosts/AGENTS.md
+- hyprland/default.nix
 - erik/darter.nix
-- ai/omnigent.nix
-- home-manager/default.nix
-- dotfiles.sops.enable
+- yubikey/default.nix
 - AGENTS.md
 - UnstoppableMango's dotfiles
 - YubiKey onboarding
@@ -72,7 +70,7 @@
 - ai and openrouter
 - git
 - Toolchains
-- hosts/AGENTS.md
+- tz: first login on hades
 - modules/
 
 ## God Nodes (most connected - your core abstractions)
@@ -93,11 +91,11 @@
 ## Import Cycles
 - None detected.
 
-## Communities (65 total, 19 thin omitted)
+## Communities (63 total, 18 thin omitted)
 
 ### Community 0 - "dotfiles.git.enable"
-Cohesion: 0.09
-Nodes (22): renderValue, signerLine, dotfiles.git.enable, dotfiles.git.gitkraken.enable, dotfiles.git.gitkraken.package, dotfiles.git.localConfig, dotfiles.git.oauth.hosts, dotfiles.git.oauth.package (+14 more)
+Cohesion: 0.08
+Nodes (25): renderValue, signerLine, dotfiles.git.enable, dotfiles.git.gitkraken.package, dotfiles.git.localConfig, dotfiles.git.oauth.hosts, dotfiles.git.oauth.package, dotfiles.git.openCommit.apiKeySecret (+17 more)
 
 ### Community 1 - "hades.settings.json"
 Cohesion: 0.05
@@ -115,9 +113,9 @@ Nodes (37): NEEDS, TOKEN, if, needs, permissions, runs-on, steps, jobs (+29 more
 Cohesion: 0.50
 Nodes (4): Files, home/, Rules, Secrets
 
-### Community 5 - "brave/radeon-neon.nix"
-Cohesion: 0.16
-Nodes (9): rgb, dotfiles.brave.themes.radeon-neon.enable, dotfiles.ssh.hosts, dotfiles.themes.radeon-neon.backdrop, dotfiles.themes.radeon-neon.backdropPng, dotfiles.themes.radeon-neon.palette, dotfiles.zen.enable, dotfiles.zen.extensions (+1 more)
+### Community 5 - "dotfiles.stylix.enable"
+Cohesion: 0.18
+Nodes (5): dotfiles.ai.claudeDesktop.enable, dotfiles.brave.enable, dotfiles.fonts.enable, dotfiles.ghostty.enable, dotfiles.stylix.enable
 
 ### Community 6 - "erik/hades.nix"
 Cohesion: 0.14
@@ -137,7 +135,7 @@ Nodes (21): author, name, palette, base00, base01, base02, base03, base04 (+13 m
 
 ### Community 10 - "ai/default.nix"
 Cohesion: 0.06
-Nodes (23): dotfiles.ai.claudeDesktop.enable, dotfiles.ai.claudeDesktop.package, dotfiles.ai.coderabbit.apiKeySecret, dotfiles.ai.coderabbit.autoUpdate, dotfiles.ai.coderabbit.enable, dotfiles.ai.coderabbit.package, dotfiles.ai.coderabbit.region, dotfiles.ai.ghStack.enable (+15 more)
+Nodes (28): dotfiles.ai.claudeDesktop.package, dotfiles.ai.coderabbit.apiKeySecret, dotfiles.ai.coderabbit.autoUpdate, dotfiles.ai.coderabbit.enable, dotfiles.ai.coderabbit.package, dotfiles.ai.coderabbit.region, dotfiles.ai.ghStack.enable, dotfiles.ai.omnigent.autostart (+20 more)
 
 ### Community 11 - "copilot-setup-steps"
 Cohesion: 0.11
@@ -160,8 +158,8 @@ Cohesion: 0.33
 Nodes (5): Before exploring, read these, Domain Docs, File structure, Flag ADR conflicts, Use the glossary's vocabulary
 
 ### Community 16 - "generic.nix"
-Cohesion: 0.19
-Nodes (11): dotfiles.javascript.corepack.enable, dotfiles.javascript.enable, dotfiles.kitty.enable, dotfiles.onePassword.enable, dotfiles.python.enable, dotfiles.ssh.agent, dotfiles.ssh.certAuthorities, dotfiles.ssh.enable (+3 more)
+Cohesion: 0.15
+Nodes (14): dotfiles.ai.omnigent.enable, dotfiles.helix.enable, dotfiles.javascript.corepack.enable, dotfiles.javascript.enable, dotfiles.kitty.enable, dotfiles.onePassword.enable, dotfiles.python.enable, dotfiles.ssh.agent (+6 more)
 
 ### Community 17 - "VCS: git"
 Cohesion: 0.50
@@ -171,25 +169,21 @@ Nodes (3): Operations, Stacking, VCS: git
 Cohesion: 0.18
 Nodes (10): Agent skills, Architecture, Commands, Domain docs, Forge, graphify, Issue tracker, Topic docs (+2 more)
 
-### Community 21 - "ci.md"
-Cohesion: 0.50
-Nodes (3): Cachix, CI, CI and Cachix
+### Community 21 - "hosts/AGENTS.md"
+Cohesion: 0.20
+Nodes (7): Cachix, CI, CI and Cachix, common.nix, Configurations, hosts/, Rules
 
-### Community 22 - "flake.nix"
-Cohesion: 0.13
-Nodes (5): themed, outputs, isModule, dotfiles.neovim.defaultConfig, dotfiles.neovim.enable
+### Community 22 - "hyprland/default.nix"
+Cohesion: 0.20
+Nodes (9): bind, exec, dpms, dotfiles.hyprland.enable, dotfiles.hyprland.fileManager, dotfiles.hyprland.lock.enable, dotfiles.hyprland.menu, dotfiles.hyprland.terminal (+1 more)
 
 ### Community 23 - "erik/darter.nix"
 Cohesion: 0.15
-Nodes (8): downloadedAs, dotfiles.c.enable, dotfiles.go.enable, dotfiles.obsidian.enable, dotfiles.yubikey.availableKeys, dotfiles.yubikey.enable, dotfiles.yubikey.gui, dotfiles.yubikey.keys
+Nodes (9): dotfiles.c.enable, dotfiles.git.gitkraken.enable, dotfiles.git.signing.key, dotfiles.go.enable, dotfiles.homeManager.enable, dotfiles.neovim.enable, dotfiles.obsidian.enable, dotfiles.slip.enable (+1 more)
 
-### Community 24 - "ai/omnigent.nix"
-Cohesion: 0.14
-Nodes (10): dotfiles.ai.omnigent.autostart, dotfiles.ai.omnigent.caBundle, dotfiles.ai.omnigent.desktopApp, dotfiles.ai.omnigent.enable, dotfiles.ai.omnigent.listenAddress, dotfiles.openrouter.omnigent.default, dotfiles.openrouter.omnigent.enable, dotfiles.openrouter.omnigent.models (+2 more)
-
-### Community 25 - "home-manager/default.nix"
-Cohesion: 0.40
-Nodes (4): dotfiles.homeManager.backupExtension, dotfiles.homeManager.configuration, dotfiles.homeManager.enable, dotfiles.homeManager.package
+### Community 26 - "yubikey/default.nix"
+Cohesion: 0.25
+Nodes (6): downloadedAs, dotfiles.sops.enable, dotfiles.sops.keyFile, dotfiles.yubikey.availableKeys, dotfiles.yubikey.enable, dotfiles.yubikey.gui
 
 ### Community 32 - "UnstoppableMango's dotfiles"
 Cohesion: 0.25
@@ -220,20 +214,20 @@ Cohesion: 0.40
 Nodes (5): [dockercompose], editor.autoIndent, editor.defaultFormatter, editor.insertSpaces, editor.tabSize
 
 ### Community 42 - "home/default.nix"
-Cohesion: 0.12
-Nodes (7): dotfiles.emacs.enable, dotfiles.gossamer.enable, dotfiles.helix.enable, dotfiles.vscode.enable, dotfiles.vscodium.enable, dotfiles.zed.enable, dotfiles.zed.extensions
+Cohesion: 0.06
+Nodes (12): outputs, isModule, dotfiles.emacs.enable, dotfiles.gossamer.enable, dotfiles.neovim.defaultConfig, dotfiles.ssh.hosts, dotfiles.vscodium.enable, dotfiles.yubikey.keys (+4 more)
 
 ### Community 43 - "slip/default.nix"
-Cohesion: 0.33
-Nodes (5): dotfiles.slip.enable, dotfiles.slip.notebook.init, dotfiles.slip.notebook.path, dotfiles.slip.package, dotfiles.slip.zk.settings
+Cohesion: 0.40
+Nodes (4): dotfiles.slip.notebook.init, dotfiles.slip.notebook.path, dotfiles.slip.package, dotfiles.slip.zk.settings
 
 ### Community 44 - "formatting"
 Cohesion: 0.50
 Nodes (4): command, formatting, nix.serverSettings, nil
 
 ### Community 54 - "i3/default.nix"
-Cohesion: 0.07
-Nodes (26): bind, exec, dpms, exec, line, dotfiles.bizhawk.enable, dotfiles.bizhawk.package, dotfiles.brave.enable (+18 more)
+Cohesion: 0.10
+Nodes (14): exec, line, dotfiles.bizhawk.enable, dotfiles.bizhawk.package, dotfiles.gnome.enable, dotfiles.i3.applets, dotfiles.i3.autostart, dotfiles.i3.enable (+6 more)
 
 ### Community 61 - "dotfiles.signal.enable"
 Cohesion: 0.50
@@ -249,7 +243,7 @@ Nodes (6): Apps, Editors, home-manager/, Shell, editors, and apps, slip/, zsh/
 
 ### Community 79 - "Desktop"
 Cohesion: 0.29
-Nodes (7): Desktop, gnome/, hyprland/, i3/, launch-services/, stylix/, fonts/, terminals, themes/
+Nodes (7): Desktop, gnome/, hyprland/, i3/, launch-services/, stylix/, fonts/, terminals, themes
 
 ### Community 80 - "ssh, gnupg, onepassword, sops, yubikey, github token"
 Cohesion: 0.29
@@ -271,9 +265,9 @@ Nodes (6): git, Gitea CLI, Local config, OAuth, opencommit, Signing
 Cohesion: 0.50
 Nodes (4): containers/, kubernetes/, tdl, Toolchains
 
-### Community 87 - "hosts/AGENTS.md"
-Cohesion: 0.13
-Nodes (11): Check, Deploy, Sign in, tz: first login on hades, common.nix, Configurations, hosts/, Rules (+3 more)
+### Community 87 - "tz: first login on hades"
+Cohesion: 0.22
+Nodes (7): Check, Deploy, Sign in, tz: first login on hades, Rules, users/, Users
 
 ### Community 88 - "modules/"
 Cohesion: 0.50
@@ -281,8 +275,8 @@ Nodes (4): Drift signals, Module notes, modules/, Rules
 
 ## Knowledge Gaps
 - **76 isolated node(s):** `github>UnstoppableMango/renovate-config`, `github>UnstoppableMango/renovate-config:nix`, `dotfiles.ai.claudeDesktop.package`, `dotfiles.ai.coderabbit.package`, `dotfiles.ai.coderabbit.apiKeySecret` (+71 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 357 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **19 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 356 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **18 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
@@ -292,12 +286,12 @@ _Questions this graph is uniquely positioned to answer:_
 - **What connects `github>UnstoppableMango/renovate-config`, `github>UnstoppableMango/renovate-config:nix`, `dotfiles.ai.claudeDesktop.package` to the rest of the system?**
   _76 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `dotfiles.git.enable` be split into smaller, more focused modules?**
-  _Cohesion score 0.09462365591397849 - nodes in this community are weakly interconnected._
-- **Why does `dotfiles.stylix.enable` connect `i3/default.nix` to `erik/hades.nix`, `generic.nix`, `erik/darter.nix`?**
+  _Cohesion score 0.0761904761904762 - nodes in this community are weakly interconnected._
+- **Why does `dotfiles.stylix.enable` connect `dotfiles.stylix.enable` to `erik/hades.nix`, `generic.nix`, `hyprland/default.nix`, `erik/darter.nix`, `i3/default.nix`?**
   _High betweenness centrality (0.021) - this node is a cross-community bridge._
 - **Should `hades.settings.json` be split into smaller, more focused modules?**
   _Cohesion score 0.05 - nodes in this community are weakly interconnected._
-- **Why does `dotfiles.homeManager.enable` connect `home-manager/default.nix` to `erik/hades.nix`, `generic.nix`, `erik/darter.nix`?**
+- **Why does `dotfiles.homeManager.enable` connect `erik/darter.nix` to `erik/hades.nix`, `ai/default.nix`, `generic.nix`?**
   _High betweenness centrality (0.012) - this node is a cross-community bridge._
 - **Should `image` be split into smaller, more focused modules?**
   _Cohesion score 0.05832147937411095 - nodes in this community are weakly interconnected._

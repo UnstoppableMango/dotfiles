@@ -19,7 +19,7 @@ One file per machine: what is true of it for every account on it.
 - Imports `homeModules.dotfiles` and the stylix, nixvim, and sops-nix modules, once.
 - Owns `nixpkgs.overlays`, `nixpkgs.config`, and `nix.package` (see [architecture](../docs/agents/architecture.md#nixpkgs-ownership)).
 - Adds the `unstoppablemango` Cachix substituter (see [CI and Cachix](../docs/agents/ci.md)).
-- Feeds flake-input data to module options: `dotfiles.ssh.hosts` from `inputs.hosts.lib.addresses`, and `dotfiles.themes.radeon-neon.{palette,backdrop}` from `ai/claude` through `inputs.unmango-ai`.
+- Feeds flake-input data to module options: `dotfiles.ssh.hosts` from `inputs.hosts.lib.addresses`, and `design.theme` and the Claude Mod's `ai.claude.mods.radeon-neon.{palette,backdrop}` from `inputs.radeon-neon` (design/radeon-neon).
 
 ## Configurations
 
