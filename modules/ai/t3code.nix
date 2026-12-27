@@ -34,6 +34,32 @@ in
   config = lib.mkIf (config.unmango.ai.enable && t3.enable && pkgs.stdenv.hostPlatform.isLinux) {
     home.packages = [ t3.package ];
 
+    # The app names its window com.t3tools.T3Code and, on every start, writes a
+    # hidden, iconless entry of that name here for its t3code:// links. GNOME
+    # matches the window to that entry and offers no pin, so own the entry. The
+    # store symlink is read-only, so the app's rewrite fails and is ignored.
+    xdg.dataFile."applications/com.t3tools.T3Code.desktop" = {
+      source =
+        let
+          item = pkgs.makeDesktopItem {
+            name = "com.t3tools.T3Code";
+            desktopName = "T3 Code (Beta)";
+            exec = "${lib.getExe t3.package} %U";
+            icon = "t3code";
+            startupWMClass = "com.t3tools.T3Code";
+            categories = [ "Development" ];
+            mimeTypes = [ "x-scheme-handler/t3code" ];
+          };
+        in
+        "${item}/share/applications/com.t3tools.T3Code.desktop";
+      force = true;
+    };
+    # The package's own entry would list the app twice.
+    xdg.dataFile."applications/t3code.desktop".text = ''
+      [Desktop Entry]
+      Hidden=true
+    '';
+
     systemd.user.services.t3code = {
       Unit = {
         Description = "T3 Code server";
