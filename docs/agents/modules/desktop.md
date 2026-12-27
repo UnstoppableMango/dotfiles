@@ -38,7 +38,7 @@ A Hyprland session beside GNOME and i3: waybar, hyprlauncher, dunst, hyprshot, h
 
 ## themes
 
-No module here: Themes and Renderers (terms in `CONTEXT.md`) live in the `design` org on gitea.thecluster.io.
+No module here: Themes and Renderers (terms in design/.profile's `CONTEXT.md`) live in the `design` org on gitea.thecluster.io.
 
 - `hosts/common.nix` sets `design.theme` from https://gitea.thecluster.io/design/radeon-neon, and every home gets it.
 - https://gitea.thecluster.io/design/browsers applies it to Brave and Zen wherever they are enabled; `design.browsers.<name>.enable = false` keeps one plain.
