@@ -37,8 +37,11 @@
     lib.concatMap (
       app:
       map (host: {
-        name = if lib.length app.hosts > 1 then "${app.title} (${host})" else app.title;
-        value = "https://${host}";
+        name = host;
+        value = {
+          title = if lib.length app.hosts > 1 then "${app.title} (${host})" else app.title;
+          url = "https://${host}";
+        };
       }) app.hosts
     ) (lib.importJSON "${inputs.architecture}/exports/links.json")
   );
