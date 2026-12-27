@@ -194,6 +194,25 @@
       flake = false;
     };
 
+    radeon-neon = {
+      url = "git+https://gitea.thecluster.io/design/radeon-neon";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-parts.follows = "flake-parts";
+      inputs.systems.follows = "systems";
+      inputs.treefmt-nix.follows = "treefmt-nix";
+    };
+
+    design-browsers = {
+      url = "git+https://gitea.thecluster.io/design/browsers";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-parts.follows = "flake-parts";
+      inputs.systems.follows = "systems";
+      inputs.treefmt-nix.follows = "treefmt-nix";
+      # Only design/browsers' own check uses them.
+      inputs.home-manager.follows = "";
+      inputs.zen-browser.follows = "";
+    };
+
     unmango-ai = {
       url = "git+https://gitea.thecluster.io/unmango/ai";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -268,6 +287,7 @@
 
         homeModules = {
           dotfiles.imports = with inputs; [
+            design-browsers.homeModules.default
             nix2git.homeModules.nix2git
             tdl.homeModules.tdl
             unmango-ai.homeModules.default
@@ -320,7 +340,6 @@
           checks = lib.optionalAttrs (system == "x86_64-linux") {
             home-erik-darter = self.homeConfigurations."erik@darter".activationPackage;
             home-generic-x86_64-linux = self.homeConfigurations."generic@x86_64-linux".activationPackage;
-            radeon-neon = import ./checks/radeon-neon.nix { inherit homeFor lib pkgs; };
           };
 
           devShells.default = pkgs.mkShellNoCC {

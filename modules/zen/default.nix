@@ -8,8 +8,6 @@ let
   cfg = config.dotfiles.zen;
 in
 {
-  imports = [ ./radeon-neon.nix ];
-
   options.dotfiles.zen = {
     enable = lib.mkEnableOption "Zen Browser";
 

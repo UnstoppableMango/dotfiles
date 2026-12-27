@@ -36,12 +36,13 @@ A Hyprland session beside GNOME and i3: waybar, hyprlauncher, dunst, hyprshot, h
   The emoji font comes from the profile even where the distro ships one, because an app in a `buildFHSEnv` sandbox (Claude Desktop) sees the host's `/etc/fonts` but the sandbox's `/usr`, so only fonts Home Manager registers remain.
 - `kitty/` and `ghostty/` are the terminals.
 
-## themes/
+## themes
 
-The data of each Theme (terms in `CONTEXT.md`) that its Targets share; a Target's own module applies it, as `brave/radeon-neon.nix` and `zen/radeon-neon.nix` do.
+No module here: Themes and Renderers (terms in `CONTEXT.md`) live in the `design` org on gitea.thecluster.io.
 
-- radeon-neon's Palette and the Backdrop's SVG come from its Mod in https://gitea.thecluster.io/ai/claude, through `unmango-ai`, and `hosts/common.nix` sets them as `dotfiles.themes.radeon-neon.{palette,backdrop}`.
-  `backdropPng` is the Backdrop rendered to PNG, which Brave and Zen both use.
+- `hosts/common.nix` sets `design.theme` from https://gitea.thecluster.io/design/radeon-neon, and every home gets it.
+- https://gitea.thecluster.io/design/browsers applies it to Brave and Zen wherever they are enabled; `design.browsers.<name>.enable = false` keeps one plain.
+- The Claude Mod lives in ai/claude; `hosts/common.nix` turns it on and hands it the same Palette and Backdrop.
 
 ## launch-services/
 
