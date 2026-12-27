@@ -2502,11 +2502,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798262869,
-        "narHash": "sha256-nPY1BabLhA8Fo/x5iGbtbJY7wtiOzTRvOjrtwipEP5c=",
+        "lastModified": 1798316603,
+        "narHash": "sha256-RGo7ycgMZLY9tZHQEQxBCG6hkWD0H64Fzhlyr8BB81U=",
         "ref": "refs/heads/main",
-        "rev": "67f7851739f8c08009919edfcb661059b6ab8dbb",
-        "revCount": 14,
+        "rev": "bcf2650589580e5ad646f74c27d5df22d0e9195d",
+        "revCount": 15,
         "type": "git",
         "url": "https://gitea.thecluster.io/ai/skills"
       },
@@ -2847,11 +2847,11 @@
         "workflow": "workflow"
       },
       "locked": {
-        "lastModified": 1798346495,
-        "narHash": "sha256-DF/GV2HmkDSgXp14FaLIEY1pChjCjtxZKTup9gihhVA=",
+        "lastModified": 1798359375,
+        "narHash": "sha256-I61hVEaGrjdffI+irXkj/wbEJXXna97oNvKzqU/viD8=",
         "ref": "refs/heads/main",
-        "rev": "6afdcf3a2c1d59601a920e1fdbdbe90aab359227",
-        "revCount": 48,
+        "rev": "ea2f29d8b6e833d74a57782f7b318abd0c64477f",
+        "revCount": 49,
         "type": "git",
         "url": "https://gitea.thecluster.io/unmango/ai"
       },
