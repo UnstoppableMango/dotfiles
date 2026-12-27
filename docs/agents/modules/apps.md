@@ -40,7 +40,7 @@ The `homeup` command: a `home-manager switch` from a local checkout that works f
   `checks/radeon-neon.nix` compares the result with the Palette.
 - `zen/`: Zen Browser, through the `zen-browser` flake's Home Manager module (`programs.zen-browser`).
   `dotfiles.zen.extensions` force-installs add-ons from addons.mozilla.org through Zen's `ExtensionSettings` policy: Zen installs each one's latest release once, updates it like any other add-on, and doesn't let it be removed in the UI; erik's list is in `home/zen.nix`.
-  `dotfiles.zen.spaces` declares spaces of pinned tabs, which Home Manager applies only while Zen is closed; `hosts/common.nix` fills the Cluster space from `exports/links.json` in the private `architecture` input (unmango/architecture), so fetching it, in CI too, needs a GitHub token with access to that repository.
+  `dotfiles.zen.spaces` declares spaces of pinned tabs, which Home Manager applies only while Zen is closed and after Zen has created the profile's session file, so a new profile needs one Zen launch and another switch; `hosts/common.nix` fills the Cluster space from `exports/links.json` in the private `architecture` input (unmango/architecture), so fetching it, in CI too, needs a GitHub token with access to that repository.
   `dotfiles.zen.themes.radeon-neon.enable` applies the radeon-neon Theme with a `userChrome.css` and `userContent.css`, because Zen doesn't support Firefox themes.
   The Backdrop is on `about:newtab` and on the blank page Zen shows when no tab is open.
   By default Ctrl+T opens neither: it floats the URL bar over the current page (`zen.urlbar.replace-newtab`).
