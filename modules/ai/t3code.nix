@@ -91,6 +91,15 @@ in
 
         Restart = "always";
         RestartSec = 10;
+
+        # From upstream's `t3 service install` unit (v0.1.17).
+        # The agents run in this cgroup: the server stops them itself, and one OOM kill leaves the rest running.
+        KillMode = "mixed";
+        OOMPolicy = "continue";
+        OOMScoreAdjust = 100;
+        CPUWeight = 1000;
+        IOWeight = 1000;
+        MemoryLow = "1536M";
       };
 
       Install.WantedBy = [ "default.target" ];
