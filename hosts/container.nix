@@ -74,8 +74,11 @@
   unmango.ai = {
     enable = true;
     copilot.enable = false;
-    crush.enable = false;
     cursor.cli.enable = false;
+  };
+
+  ai = {
+    crush.enable = false;
     opencode.enable = false;
   };
 
