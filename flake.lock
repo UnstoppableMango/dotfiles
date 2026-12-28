@@ -2526,11 +2526,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798316603,
-        "narHash": "sha256-RGo7ycgMZLY9tZHQEQxBCG6hkWD0H64Fzhlyr8BB81U=",
-        "ref": "refs/heads/main",
-        "rev": "bcf2650589580e5ad646f74c27d5df22d0e9195d",
-        "revCount": 15,
+        "lastModified": 1798439171,
+        "narHash": "sha256-6M0KI186oOLTLEjzWy0jkYScaPR6UTovWwCEqHU0c9o=",
+        "ref": "feat/platform-design",
+        "rev": "b0eea12015ac708fc6ab41640cf92cb133abc7fd",
+        "revCount": 16,
         "type": "git",
         "url": "https://gitea.thecluster.io/ai/skills"
       },
@@ -2871,11 +2871,11 @@
         "workflow": "workflow"
       },
       "locked": {
-        "lastModified": 1798359375,
-        "narHash": "sha256-I61hVEaGrjdffI+irXkj/wbEJXXna97oNvKzqU/viD8=",
-        "ref": "refs/heads/main",
-        "rev": "ea2f29d8b6e833d74a57782f7b318abd0c64477f",
-        "revCount": 49,
+        "lastModified": 1798440321,
+        "narHash": "sha256-idHccAtDZcNnpsPrEEJw7yEc2w0ZFzrrUg1qNyjjFyQ=",
+        "ref": "feat/platform-design",
+        "rev": "3486edab3da14200e5d7792227802064e5fbbdc5",
+        "revCount": 50,
         "type": "git",
         "url": "https://gitea.thecluster.io/unmango/ai"
       },
