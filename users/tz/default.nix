@@ -16,8 +16,9 @@
     enable = true;
     copilot.enable = false;
     cursor.cli.enable = false;
-    opencode.enable = false;
   };
+
+  ai.opencode.enable = false;
 
   dotfiles = {
     git.enable = true;
