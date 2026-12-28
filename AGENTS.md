@@ -35,6 +35,9 @@ A user and a host combine many-to-many: `flake.nix` lists the hosts each user ha
 
 The reasoning behind the split is in [docs/agents/architecture.md](docs/agents/architecture.md).
 
+Only `flake.nix` and `overlay.nix` use `inputs`.
+Every other file takes the values it needs as arguments or options, which `flake.nix` reads out of the inputs, so no other file depends on the shape of an input.
+
 ## graphify
 
 When `graphify-out/graph.json` exists, run `graphify query "<question>"` before your first grep, search, or source-file read about this repository, and put this rule in every subagent prompt that explores code.

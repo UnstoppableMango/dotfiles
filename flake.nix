@@ -241,7 +241,16 @@
               direnv-instant.homeModules.direnv-instant
               self.homeModules.dotfiles
             ])
-            ++ [ (import ./hosts/common.nix { inherit inputs; }) ]
+            ++ [
+              (import ./hosts/common.nix {
+                theme = {
+                  inherit (inputs.radeon-neon.lib.themes.radeon-neon) palette;
+                  inherit (inputs.radeon-neon.packages.${system}) backdrop;
+                };
+                sshHosts = inputs.hosts.lib.addresses;
+                clusterLinks = lib.importJSON "${inputs.architecture}/exports/links.json";
+              })
+            ]
             ++ lib.toList host;
         };
 
