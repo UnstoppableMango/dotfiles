@@ -19,7 +19,7 @@ One directory per user: what that user turns on, on every host and on each one.
 - `erik/default.nix`: `home/account.nix`, the username, and the floor every one of erik's homes has (git, gnupg, nix, sops, ssh, zsh with oh-my-zsh, containers, kubernetes, direnv, and the small CLI programs).
   It skips the rest of `home/`, because the personal layer declares sops secrets encrypted to the darter and hades keys only.
   `erik@server` and `erik@theia` have no pair file, so they are this floor plus their host file.
-- `erik/darter.nix`: imports `home/`, and adds the dev toolchains and agent CLIs, obsidian, signal, stylix, zed and zen, its signing key, and the rosequartz KUBECONFIG.
+- `erik/darter.nix`: imports `home/`, and adds the dev toolchains and agent CLIs, obsidian, signal, stylix, zed, zen and T3 Code, its signing key, and the rosequartz KUBECONFIG.
 - `erik/hades.nix`: imports `home/` and `home/vscode/hades.nix`, and adds the same toolchains plus the full desktop session (GNOME, with i3 and Hyprland beside it at the login screen), ocaml, dotnet, emacs, BizHawk, its signing key, the LAN-facing omnigent and remote-control toggles, the rosequartz admin identity that makes it own `~/.kube/config` outright, and its desktop package list.
 - `tz/default.nix`: erik's work account.
   The nixos repo creates the account, makes zsh its shell, and installs the `home-manager` CLI, the 1Password app, and Tailscale for it.

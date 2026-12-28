@@ -1,5 +1,6 @@
 {
   lib,
+  pkgs,
   config,
   ...
 }:
@@ -41,6 +42,9 @@ in
   programs = {
     tdl.enable = true;
   };
+
+  # The app only: `dotfiles.ai.t3code` serves on every network this laptop joins.
+  home.packages = [ pkgs.t3code ];
 
   # Writable file first, so `kubectl config use-context` has somewhere to write.
   home.sessionVariables.KUBECONFIG = lib.concatStringsSep ":" [
