@@ -14,7 +14,6 @@
 
   unmango.ai = {
     enable = true;
-    copilot.enable = false;
     cursor.cli.enable = false;
   };
 

@@ -29,6 +29,7 @@
 
   # design/browsers applies the Theme to Brave and Zen; Claude's Mod takes it separately.
   design.theme = theme;
+  unmango.ai.copilot.enable = false;
   ai.claude.mods.radeon-neon = {
     enable = lib.mkDefault true;
     inherit (config.design.theme) palette backdrop corners;
