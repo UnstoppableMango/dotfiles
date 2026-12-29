@@ -19,7 +19,7 @@ One file per machine: what is true of it for every account on it.
 - Imports `homeModules.dotfiles` and the stylix, nixvim, and sops-nix modules, once.
 - Owns `nixpkgs.overlays`, `nixpkgs.config`, and `nix.package` (see [architecture](../docs/agents/architecture.md#nixpkgs-ownership)).
 - Adds the `unstoppablemango` Cachix substituter (see [CI and Cachix](../docs/agents/ci.md)).
-- Feeds flake-input data to module options from the arguments `flake.nix` passes it, since it never sees `inputs`: `sshHosts` (the `hosts` input's addresses) to `dotfiles.ssh.hosts`, `theme` (design/radeon-neon's Palette and Backdrop) to `design.theme` and the Claude Mod, and `clusterLinks` (`architecture`'s `exports/links.json`) to Zen's Cluster space.
+- Feeds flake-input data to module options from the arguments `flake.nix` passes it, since it never sees `inputs`: `sshHosts` (the `hosts` input's addresses) to `dotfiles.ssh.hosts`, `theme` (design/radeon-neon's Palette, Backdrop and corner radius) to `design.theme` and the Claude Mod, and `clusterLinks` (`architecture`'s `exports/links.json`) to Zen's Cluster space.
 
 ## Configurations
 

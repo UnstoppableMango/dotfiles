@@ -246,6 +246,7 @@
                 theme = {
                   inherit (inputs.radeon-neon.lib.themes.radeon-neon) palette;
                   inherit (inputs.radeon-neon.packages.${system}) backdrop;
+                  corners = inputs.radeon-neon.lib.themes.radeon-neon.corners.sharp;
                 };
                 sshHosts = inputs.hosts.lib.addresses;
                 clusterLinks = lib.importJSON "${inputs.architecture}/exports/links.json";

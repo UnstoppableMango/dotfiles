@@ -31,7 +31,7 @@
   design.theme = theme;
   ai.claude.mods.radeon-neon = {
     enable = lib.mkDefault true;
-    inherit (config.design.theme) palette backdrop;
+    inherit (config.design.theme) palette backdrop corners;
   };
   dotfiles.ssh.hosts = sshHosts;
   # One pin per hostname, titled with the hostname where an app has several.
