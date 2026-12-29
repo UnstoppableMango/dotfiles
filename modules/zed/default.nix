@@ -130,7 +130,7 @@
 
     (lib.mkIf config.dotfiles.zed.enable {
       programs.zed-editor.userSettings = {
-        features.copilot = lib.mkDefault true;
+        features.copilot = lib.mkDefault false;
         telemetry.metrics = lib.mkDefault false;
       };
     })

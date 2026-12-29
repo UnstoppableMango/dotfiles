@@ -116,7 +116,7 @@ Defaults that are mine rather than everyone's, and that you will probably want t
 | `ai.workflow.checkoutRoot.context`  | the bundled `~/src` checkout-root doc       |
 | `programs.kitty.settings`           | my fonts, layout, and background            |
 | `programs.k9s.settings.k9s.ui.skin` | `pink`                                      |
-| `programs.zed-editor.userSettings`  | Copilot on, telemetry metrics off           |
+| `programs.zed-editor.userSettings`  | Copilot off, telemetry metrics off          |
 
 The omnigent OpenRouter provider turns on when `ai.router.apiKeySecret` names a `sops.secrets` entry, and stays off otherwise.
 
