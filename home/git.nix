@@ -1,7 +1,4 @@
 {
-  # gt, the Gitea CLI, defaults to this instance; `gt auth login` stores the token.
-  home.sessionVariables.GITEA_CLI_HOST = "https://gitea.thecluster.io";
-
   programs.git = {
     settings = {
       user = {
@@ -34,6 +31,13 @@
     enable = true;
     spice.enable = true;
     oauth.hosts = [ "https://gitea.thecluster.io" ];
+
+    gitea = {
+      host = "https://gitea.thecluster.io";
+      user = "UnstoppableMango";
+      # The SSH host Gitea advertises; public DNS reaches only HTTPS.
+      sshHost = "gitea.thecluster.lan";
+    };
 
     signing.allowedSigners = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKd+FX/6k9udgORS0uCLkvrKNaK5BXzsYYq1WaQ7+rOO erik@darter"
