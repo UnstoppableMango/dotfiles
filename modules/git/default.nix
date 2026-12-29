@@ -10,6 +10,7 @@ in
 {
   imports = [
     ./git-spice.nix
+    ./gitea.nix
     ./gitkraken.nix
     ./oauth.nix
     ./opencommit.nix

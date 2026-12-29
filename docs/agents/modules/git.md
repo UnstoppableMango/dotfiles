@@ -44,5 +44,15 @@ A host named `gitea.*` or `forgejo.*` uses the client that Gitea and Forgejo pre
 ## Gitea CLI
 
 The module installs `gitea-cli` (`gt`), Gitea's official CLI, which replaced `tea` and needs Gitea 28 or newer.
-`home/git.nix` sets `GITEA_CLI_HOST` rather than `default_host` in `config.yml`, since gt writes that file itself.
-Credentials stay out of the flake: run `gt auth login` once per machine, which keeps the token in the OS keyring.
+`git/gitea.nix` writes gt's `hosts.yml` when `dotfiles.git.gitea.host` is set, and `GITEA_CLI_HOST` makes that instance the default.
+The account signs each API request with the host's `dotfiles.git.signing.key` from the SSH agent (Gitea's HTTP signatures), so no token exists to store or rotate, and one key both signs commits and signs in.
+Gitea accepts a signature once that public key is an SSH key on the account; until then gt's requests are rejected as unauthenticated.
+Verifying the key in Gitea's settings is what marks commits signed with it as verified, alongside the commit email being one of the account's.
+
+- `hosts.yml` is a store file, so `gt auth login`, `gt auth logout` and `gt config set --host` fail while the option is set.
+  gt finds the key by fingerprint, which a build step computes with `ssh-keygen`.
+- gt signs in as one key, so it cannot be git's credential helper; HTTPS pushes keep git-credential-oauth from `dotfiles.git.oauth.hosts`.
+- `gitProtocol` defaults to `https`, which reaches the instance from anywhere.
+- gt maps an SSH remote to the instance only when the remote names `sshHost`.
+  For gitea.thecluster.io that is `gitea.thecluster.lan`, the host Gitea advertises in its SSH clone URLs, since public DNS carries only HTTPS.
+  A remote written as `git@gitea.thecluster.io:`, which `hosts/common.nix` routes to the same server, still pushes but is not one gt recognizes.
