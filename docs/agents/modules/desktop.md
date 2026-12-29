@@ -42,7 +42,7 @@ No module here: Themes and Renderers (terms in design/.profile's `CONTEXT.md`) l
 
 - `hosts/common.nix` sets `design.theme` from https://gitea.thecluster.io/design/radeon-neon, and every home gets it.
 - https://gitea.thecluster.io/design/browsers applies it to Brave and Zen wherever they are enabled; `design.browsers.<name>.enable = false` keeps one plain.
-- The Claude Mod lives in ai/claude; `hosts/common.nix` turns it on and hands it the same Palette and Backdrop.
+- The Claude Mod lives in ai/claude; `hosts/common.nix` turns it on and hands it the same Palette, Backdrop and corner radius.
 
 ## launch-services/
 

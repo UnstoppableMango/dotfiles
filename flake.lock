@@ -375,11 +375,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798342191,
-        "narHash": "sha256-CoZAlgl5kqic6dBBNopUGfyC0X5j61ZYtRzRmCzbPdk=",
+        "lastModified": 1798508724,
+        "narHash": "sha256-mkxvZ0wDCV5AUnPWhTwusQMGN0xYcZ6R674rGVo0cM0=",
         "ref": "refs/heads/main",
-        "rev": "07731af64a0e642f03c50ab15475d90e43864d83",
-        "revCount": 9,
+        "rev": "f2392c8992e06353c59a2d565bc0dcdaae96ee2b",
+        "revCount": 10,
         "type": "git",
         "url": "https://gitea.thecluster.io/ai/claude"
       },
@@ -508,11 +508,11 @@
         "zen-browser": []
       },
       "locked": {
-        "lastModified": 1798346463,
-        "narHash": "sha256-9rl6quB76L6tG6DKDUAIfq9fmhIAiYJ6C8JNqk2rIcE=",
+        "lastModified": 1798508710,
+        "narHash": "sha256-9oDprpTuEu8lUJG9ci9y0YtXSFWrhzVifwDxEqDIq1w=",
         "ref": "refs/heads/main",
-        "rev": "71f9a559ccd4facf693e97322984632ec62eb92c",
-        "revCount": 2,
+        "rev": "0944ec0fd7a441729f41a1ed057636d20a151a4e",
+        "revCount": 3,
         "type": "git",
         "url": "https://gitea.thecluster.io/design/browsers"
       },
@@ -2383,11 +2383,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798173886,
-        "narHash": "sha256-QK4NQH/5zyHK5dgtrE1VCmnzTwt9ja89AerCVVtPals=",
+        "lastModified": 1798507906,
+        "narHash": "sha256-7UdaRC/NZE0YreHBQ1UNyYfM0N/8cwIhue8ZBFCHfgc=",
         "ref": "refs/heads/main",
-        "rev": "db31d50ba7e5445ec5a177381565ebc6d366b1ab",
-        "revCount": 2,
+        "rev": "5cffb995f6bad685d126f290fc99a57c55b6fffe",
+        "revCount": 3,
         "type": "git",
         "url": "https://gitea.thecluster.io/design/radeon-neon"
       },
@@ -2871,11 +2871,11 @@
         "workflow": "workflow"
       },
       "locked": {
-        "lastModified": 1798359375,
-        "narHash": "sha256-I61hVEaGrjdffI+irXkj/wbEJXXna97oNvKzqU/viD8=",
+        "lastModified": 1798509272,
+        "narHash": "sha256-CVLcQwPDBtPrSZbvbiWvCXnTtVGcbxCjAUS2ZlVodF8=",
         "ref": "refs/heads/main",
-        "rev": "ea2f29d8b6e833d74a57782f7b318abd0c64477f",
-        "revCount": 49,
+        "rev": "bbe42ffa9ba8ceae495d4daf81966a09b5a8868e",
+        "revCount": 50,
         "type": "git",
         "url": "https://gitea.thecluster.io/unmango/ai"
       },
