@@ -4,6 +4,8 @@
 
 `git/signing.nix` signs commits (not tags) with `dotfiles.git.signing.key`, an SSH public key by default, which each host sets.
 The private half is whatever the host's `dotfiles.ssh.agent` holds.
+For the SSH format the key reaches git through `gpg.ssh.defaultKeyCommand`, not `user.signingKey`: the first agent key that is `signing.key` or one of `allowedSigners` signs, and `signing.key` when the agent holds none.
+A key forwarded into an SSH session (`home/ssh.nix` forwards to hades) therefore signs there, with no passphrase prompt on the remote desktop.
 
 `dotfiles.git.signing.allowedSigners` comes from `home/git.nix`, every machine's key, and becomes `gpg.ssh.allowedSignersFile`, so a commit signed on one machine verifies on the others.
 A bare key verifies as `user.email`; an `{ email, key }` entry is for a key that signs under another email.
@@ -45,14 +47,13 @@ A host named `gitea.*` or `forgejo.*` uses the client that Gitea and Forgejo pre
 
 The module installs `gitea-cli` (`gt`), Gitea's official CLI, which replaced `tea` and needs Gitea 28 or newer.
 `git/gitea.nix` writes gt's `hosts.yml` when `dotfiles.git.gitea.host` is set, and `GITEA_CLI_HOST` makes that instance the default.
-The account signs each API request with the host's `dotfiles.git.signing.key` from the SSH agent (Gitea's HTTP signatures), so no token exists to store or rotate, and one key both signs commits and signs in.
+The account signs each API request from the SSH agent (Gitea's HTTP signatures) with the key that signs commits, so no token exists to store or rotate, and one key both signs commits and signs in.
 Gitea accepts a signature once that public key is an SSH key on the account; until then gt's requests are rejected as unauthenticated.
 Verifying the key in Gitea's settings is what marks commits signed with it as verified, alongside the commit email being one of the account's.
 
-- `hosts.yml` is a store file, so `gt auth login`, `gt auth logout` and `gt config set --host` fail while the option is set.
-  gt finds the key by fingerprint, which a build step computes with `ssh-keygen`.
+- gt names its agent key by fingerprint in `hosts.yml`, so a `gt` wrapper writes one under `$XDG_RUNTIME_DIR/gitea-cli/<fingerprint>/` for the key `defaultKeyCommand` picks, and points `GITEA_CLI_CONFIG_DIR` at it.
+  `config.yml` there links to `~/.config/gitea-cli/config.yml`, so preferences persist; `gt auth login` and `gt config set --host` do not.
 - gt signs in as one key, so it cannot be git's credential helper; HTTPS pushes keep git-credential-oauth from `dotfiles.git.oauth.hosts`.
-- In an SSH session gt needs the key in the session's agent; see [security](security.md#ssh) for hades.
 - `gitProtocol` defaults to `https`, which reaches the instance from anywhere.
 - gt maps an SSH remote to the instance only when the remote names `sshHost`.
   For gitea.thecluster.io that is `gitea.thecluster.lan`, the host Gitea advertises in its SSH clone URLs, since public DNS carries only HTTPS.

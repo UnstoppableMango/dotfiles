@@ -85,6 +85,27 @@ let
       )
     )
   );
+
+  # The first agent key that is an allowed signer, so a key forwarded into an
+  # SSH session signs in place of this machine's own.
+  agentKey = lib.getExe (
+    pkgs.writeShellApplication {
+      name = "git-signing-key";
+      runtimeInputs = [
+        pkgs.gnugrep
+        pkgs.openssh
+      ];
+      text = ''
+        while read -r type blob _; do
+          if grep -qF " $type $blob" ${allowedSigners}; then
+            echo "key::$type $blob"
+            exit
+          fi
+        done < <(ssh-add -L 2>/dev/null || true)
+        echo "key::${cfg.key}"
+      '';
+    }
+  );
 in
 {
   options.dotfiles.git.signing = {
@@ -97,6 +118,10 @@ in
         `ssh` format, a fingerprint for `openpgp`. For SSH, the private half
         has to be in the agent (see `dotfiles.ssh.agent`). Null leaves commits
         unsigned.
+
+        For SSH, the first key in the agent that is this key or one of
+        `allowedSigners` signs instead, so a key forwarded into an SSH session
+        signs there. This key signs when the agent holds none of them.
       '';
     };
 
@@ -137,13 +162,17 @@ in
     programs.git = {
       signing = {
         inherit (cfg) format;
-        key = if isSsh then "key::${cfg.key}" else cfg.key;
+        # SSH keys come from defaultKeyCommand, which git runs only without one.
+        key = if isSsh then null else cfg.key;
       };
 
       # Not signByDefault, which turns every lightweight tag into an annotated one.
       settings = {
         commit.gpgSign = true;
-        gpg.ssh.allowedSignersFile = lib.mkIf isSsh (toString allowedSigners);
+        gpg.ssh = lib.mkIf isSsh {
+          allowedSignersFile = toString allowedSigners;
+          defaultKeyCommand = agentKey;
+        };
       };
     };
   };
