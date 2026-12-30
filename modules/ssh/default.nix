@@ -93,6 +93,8 @@ in
         - `openssh`: Home Manager runs OpenSSH's `ssh-agent` as a user service.
         - `gnome`: GNOME's `gcr-ssh-agent`, which the system provides (NixOS
           enables it with GNOME). Keys unlock through the login keyring.
+          A shell in an SSH session that forwards no agent uses OpenSSH's
+          `ssh-agent` instead, unlocked with `ssh-add`.
         - `1password`: the 1Password desktop app's agent; requires
           `dotfiles.onePassword.enable`.
         - `null`: leave `SSH_AUTH_SOCK` alone. The macOS default, where launchd
@@ -135,13 +137,20 @@ in
       }
     ];
 
-    services.ssh-agent.enable = cfg.agent == "openssh";
+    # gnome runs it too, for SSH sessions: gcr asks for a passphrase on the
+    # desktop, while ssh-add asks in the terminal it runs in.
+    services.ssh-agent.enable = cfg.agent == "openssh" || cfg.agent == "gnome";
 
     # gcr serves %t/gcr/ssh but exports nothing.
     sshAuthSock = lib.mkIf (cfg.agent == "gnome") {
-      enable = true;
-      initialization.bash = ''export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/gcr/ssh"'';
-      systemd.socketProviderUnit = "gcr-ssh-agent.socket";
+      initialization.bash = lib.mkForce ''
+        if [ -n "$SSH_CONNECTION" ]; then
+          export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/${config.services.ssh-agent.socket}"
+        else
+          export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/gcr/ssh"
+        fi
+      '';
+      systemd.socketProviderUnit = lib.mkForce "gcr-ssh-agent.socket";
     };
 
     programs.ssh = {

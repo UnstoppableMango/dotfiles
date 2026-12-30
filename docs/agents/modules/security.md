@@ -7,6 +7,8 @@
 - `dotfiles.ssh.agent` names the one SSH agent a machine uses (`openssh`, `gnome`, `1password`, or null), since every agent claims `SSH_AUTH_SOCK`.
   `gnome` means the system's `gcr-ssh-agent`, which exports nothing, so the module sets `SSH_AUTH_SOCK` through Home Manager's `sshAuthSock`.
   hades uses `gnome` so the passphrase-protected key unlocks with the login keyring; darter and server use `openssh`; macOS defaults to null because launchd runs an agent.
+- `gnome` also runs OpenSSH's `ssh-agent`, which a shell in an SSH session uses when the session forwards no agent, because gcr asks for a passphrase only on the desktop.
+  Run `ssh-add` once per boot in such a session before gt or a signed commit needs the key; a forwarded agent is kept, as Home Manager's `sshAuthSock` does for every agent.
 - `dotfiles.ssh.primaryIdentityFile` (`~/.ssh/id_ed25519` by default) is offered first, and `dotfiles.ssh.identityFiles` is the additive list after it, which `modules/yubikey/` fills.
   They are split because a list option keeps only the definitions at the winning priority, so a host naming its key in `identityFiles` would discard the YubiKey handles.
   Both feed one `IdentityFile`, unset when empty, because an explicit `IdentityFile` stops ssh from trying its defaults.

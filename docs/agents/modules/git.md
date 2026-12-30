@@ -52,6 +52,7 @@ Verifying the key in Gitea's settings is what marks commits signed with it as ve
 - `hosts.yml` is a store file, so `gt auth login`, `gt auth logout` and `gt config set --host` fail while the option is set.
   gt finds the key by fingerprint, which a build step computes with `ssh-keygen`.
 - gt signs in as one key, so it cannot be git's credential helper; HTTPS pushes keep git-credential-oauth from `dotfiles.git.oauth.hosts`.
+- In an SSH session gt needs the key in the session's agent; see [security](security.md#ssh) for hades.
 - `gitProtocol` defaults to `https`, which reaches the instance from anywhere.
 - gt maps an SSH remote to the instance only when the remote names `sshHost`.
   For gitea.thecluster.io that is `gitea.thecluster.lan`, the host Gitea advertises in its SSH clone URLs, since public DNS carries only HTTPS.
