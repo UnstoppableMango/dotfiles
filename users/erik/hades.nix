@@ -27,9 +27,26 @@
     cursor.editor.enable = true;
   };
 
-  ai.claude.remoteControl.enable = true;
+  ai.claude.remoteControl = {
+    enable = true;
+    rootDir = "${config.home.homeDirectory}/${config.dotfiles.agentSrc.path}";
+  };
 
   dotfiles = {
+    agentSrc = {
+      enable = true;
+      repositories = [
+        "github.com/UnstoppableMango/dotfiles"
+        "github.com/UnstoppableMango/hosts"
+        "github.com/UnstoppableMango/nix"
+        "github.com/UnstoppableMango/nixos"
+        "github.com/unmango/pkgs"
+        "gitea.thecluster.io/ai/skills"
+        "gitea.thecluster.io/ai/workflow"
+        "gitea.thecluster.io/unmango/ai"
+      ];
+    };
+
     git.gitkraken.enable = true;
     git.signing.key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEwW6dUPKvKXXzj+gKJS7EXh6UzyLjzatrcPXa0Y2qvz erik@hades";
     homeManager.enable = true;
