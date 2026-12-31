@@ -34,3 +34,10 @@ What remains here are the integrations for tools dotfiles owns, each declaring `
 - `opencommit.nix`: sets `dotfiles.git.openCommit`'s key, provider, and model at `mkDefault`, and raises `OCO_TOKENS_MAX_INPUT` to 128000 (see [git](git.md#opencommit)).
 - `zed.nix`: wraps `zeditor` to export `OPENROUTER_API_KEY` at launch, because Zed has no file route for the key.
   On macOS, launching Zed.app from Finder bypasses the wrapper.
+
+## modules/agent-src/
+
+`dotfiles.agentSrc` is a checkout root for agents, `~/src/.agents` by default, with the same `<host>/<owner>/<repo>` layout as `~/src`.
+It sits under `~/src` so agents there still read `~/src/AGENTS.md`, and hidden so `~/src/*/*` globs skip it.
+Each entry of `repositories` becomes a nix2git repository with an HTTPS `origin`, and the bundled `AGENTS.md` tells agents to `git pull` a new one, since nix2git never clones.
+hades points Remote Control's `rootDir` at it.
